@@ -23,7 +23,7 @@ auto main() -> int
 
     const real_t Ye{0.5_rt};
 
-    const std::vector<real_t> Ts{1.e4_rt, 1.e5_rt, 1.e6_rt, 1.e7_rt, 1.e8_rt, 1.e9_rt, 5.e9_rt, 1.e10_rt, 1.e11_rt};
+    const std::vector<real_t> Ts{1.e4_rt, 1.e5_rt, 1.e6_rt, 1.e7_rt, 1.e8_rt, 1.e9_rt, 1.e10_rt, 1.e11_rt};
 
     const real_t rho_min = 1.e-4_rt;
     const real_t rho_max = 1.e10_rt;
