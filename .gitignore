@@ -7,3 +7,9 @@ test_breakpoints
 test_difference
 test_fermi
 test brent
+
+
+Docs/build
+
+
+.ipynb_checkpoints
