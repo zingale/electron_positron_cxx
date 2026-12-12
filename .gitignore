@@ -9,7 +9,7 @@ test_fermi
 test brent
 
 
-Docs/build
+docs/build
 
 
 .ipynb_checkpoints
