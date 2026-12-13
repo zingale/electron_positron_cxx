@@ -182,8 +182,23 @@ For the positrons, $q^+$ with respect to $\eta$ gives:
    }
 
 where we use the notation $\tilde{F}_k$ to mean $F_k(\tilde{\eta}, \beta)$.
+Differentiating with respect to $\beta$ gives:
+
+.. math::
+
+   \boxed{
+   \begin{aligned}
+   \left . \frac{\partial q^+}{\partial \beta} \right |_\eta = \frac{1}{2} A \beta^{-2}
+        \Biggl \{ &\beta^{p/2+1} \left [ c(p+2) \beta \tilde{F}_{k+1} + p \tilde{F}_k \right ] + \\
+                 &2 \beta^{p/2} \biggl [ \beta^2 \left ( \left . \frac{\partial \tilde{F}_k}{\partial \beta} \right |_\eta                                      + c \beta \left . \frac{\partial \tilde{F}_{k+1}}{\partial \beta} \right |_\eta \right ) + 
+                 2 \left ( \left . \frac{\partial \tilde{F}_k}{\partial \tilde{\eta}} \right |_\beta + c \beta \left . \frac{\partial \tilde{F}_{k+1}}{\partial \tilde{\eta}} \right |_\beta \right ) \biggr ] \Biggr \}
+    \end{aligned}
+    }
+
 
 .. note::
 
    These and the higher-order derivatives 1are implemented in
    ``get_func_eta_beta_derivs()`` in ``electron_positron.H``.
+
+
