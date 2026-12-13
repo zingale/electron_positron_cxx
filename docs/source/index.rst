@@ -8,6 +8,7 @@
    :hidden:
 
    eos-basics
+   chainrule
 
 .. toctree::
    :maxdepth: 3
