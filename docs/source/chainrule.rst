@@ -22,9 +22,12 @@ We can use this form to compute the first-, second-, and
 third-derivatives of all three thermodynamic quantities with a single
 generic form.
 
-In the section below we show how this methodology works for the
-first-derivatives.  The derivation of the terms for higher-order
-derivatives is presented in the Jupyter / Sympy notebook :doc:`derivations/degenerate_derivatives`.
+
+.. tip::
+
+   In the section below we show how this methodology works for the
+   first-derivatives.  The derivation of the terms for higher-order
+   derivatives is presented in the Jupyter / Sympy notebook :doc:`derivations/degenerate_derivatives`.
 
 
 Chain rule
@@ -50,12 +53,16 @@ The first derivatives are
 
 .. math::
 
+   \boxed{
+   \begin{aligned}
    \left . \frac{\partial f}{\partial \rho} \right |_T &= \left .\frac{\partial f}{\partial \eta} \right |_\beta
                                                           \left .\frac{\partial \eta}{\partial \rho} \right |_T \\
    \left . \frac{\partial f}{\partial T} \right |_\rho &= \left .\frac{\partial f}{\partial \eta} \right |_\beta
-                                                          \left .\frac{\partial \eta}{\partial T} \right |_\rho
+                                                          \left .\frac{\partial \eta}{\partial T} \right |_\rho +
                                                           \left .\frac{\partial f}{\partial \beta} \right |_\eta
                                                           \left .\frac{\partial \beta}{\partial T} \right |_\rho
+   \end{aligned}
+   }
 
 .. note::
 
