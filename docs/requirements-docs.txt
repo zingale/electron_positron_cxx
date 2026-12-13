@@ -1,11 +1,12 @@
 Sphinx
 myst-nb
-sphinx-book-theme.git
+sphinx-book-theme
 sphinx_design
 sphinx_mdinclude
 sphinx-copybutton
 sphinx-prompt
 sphinx-math-dollar
+sphinxcontrib-bibtex
 
 matplotlib
 numpy

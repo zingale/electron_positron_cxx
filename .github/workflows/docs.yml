@@ -1,0 +1,39 @@
+name: Publish Docs to GitHub Pages
+
+on:
+  push: # trigger build only when push to main
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+        cache: "pip"
+
+    - name: Install Python dependencies
+      run: |
+        pip install -r docs/requirements-docs.txt
+        pip install ghp-import
+        PATH="${PATH}:${HOME}/.local/bin"
+
+    - name: Build Sphinx docs
+      run: |
+        cd docs
+        make html
+
+    - name: Push build/html to gh-pages
+      run: |
+        sudo chown -R $(whoami):$(whoami) .
+        git config --global user.email "$GITHUB_ACTOR@users.noreply.github.com"
+        git config --global user.name "$GITHUB_ACTOR"
+        git remote set-url origin "https://$GITHUB_ACTOR:${{ secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY"
+
+        ghp-import ./docs/build/html -f -p -n
