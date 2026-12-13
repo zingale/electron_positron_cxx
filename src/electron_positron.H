@@ -104,14 +104,14 @@ inline auto get_n_derivs(const T beta,
     // convenience wrapper for testing number density derivatives with respect
     // to η and β
 
-    return get_eta_beta_derivs<T, deriv_level>(coeff, 1.0_rt, 3.0_rt, beta, fx, fy, fx_pos, fy_pos);
+    return get_func_eta_beta_derivs<T, deriv_level>(coeff, 1.0_rt, 3.0_rt, beta, fx, fy, fx_pos, fy_pos);
 }
 
 
 template <typename T, int deriv_level=3>
-inline auto get_eta_beta_derivs(const T A, const T c, const T p, const T beta,
-                                const FermiIntegral<T>& fx, const FermiIntegral<T>& fy,
-                                const FermiIntegral<T>& fx_pos, const FermiIntegral<T>& fy_pos)
+inline auto get_func_eta_beta_derivs(const T A, const T c, const T p, const T beta,
+                                     const FermiIntegral<T>& fx, const FermiIntegral<T>& fy,
+                                     const FermiIntegral<T>& fx_pos, const FermiIntegral<T>& fy_pos)
     -> std::pair<EtaBetaDerivs<T>, EtaBetaDerivs<T>>
 {
     // we can write number density, pressure, and energy density for electrons as
@@ -491,7 +491,7 @@ public:
         // to η and β
 
         const auto [dn_e, dn_pos] =
-            get_eta_beta_derivs<T, deriv_level>(coeff, 1.0_rt, 3.0_rt,
+            get_func_eta_beta_derivs<T, deriv_level>(coeff, 1.0_rt, 3.0_rt,
                                                 beta, f12, f32, f12_pos, f32_pos);
 
         // note that ∂β/∂ρ = 0
@@ -562,7 +562,7 @@ public:
         // First we get the derivatives of p with respect to η and β
 
         const auto [dp_e, dp_pos] =
-            get_eta_beta_derivs<T, deriv_level>(pcoeff, 0.5_rt, 5.0_rt,
+            get_func_eta_beta_derivs<T, deriv_level>(pcoeff, 0.5_rt, 5.0_rt,
                                                 beta, f32, f52, f32_pos, f52_pos);
 
         const auto dpe_thermo = chain_rule<T, deriv_level>(dp_e, deta);
@@ -601,7 +601,7 @@ public:
         // First we get the derivatives of p with respect to η and β
 
         const auto [dE_e, dE_pos] =
-            get_eta_beta_derivs<T, deriv_level>(ecoeff, 1.0_rt, 5.0_rt,
+            get_func_eta_beta_derivs<T, deriv_level>(ecoeff, 1.0_rt, 5.0_rt,
                                                 beta, f32, f52, f32_pos, f52_pos);
 
         const auto dEe_thermo = chain_rule<T, deriv_level>(dE_e, deta);
