@@ -1,4 +1,4 @@
-ifndef ELECTRON_POSITRON_H
+#ifndef ELECTRON_POSITRON_H
 #define ELECTRON_POSITRON_H
 
 #include <iostream>
