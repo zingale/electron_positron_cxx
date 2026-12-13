@@ -37,6 +37,7 @@ extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.mathjax',
               'sphinx.ext.viewcode',
               'sphinx.ext.intersphinx',
+              'sphinxcontrib.bibtex',
               'sphinx.ext.githubpages',
               'sphinx_copybutton',
               'sphinx_prompt',
@@ -46,6 +47,10 @@ extensions = ['sphinx.ext.autodoc',
               'myst_nb',
               'sphinx.ext.napoleon']
 
+
+# bibtex
+bibtex_bibfiles = ['refs.bib']
+bibtex_reference_style = 'author_year'
 
 linkcheck_ignore = []
 
