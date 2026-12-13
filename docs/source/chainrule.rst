@@ -35,11 +35,6 @@ Given the form above, this means that we need to know the derivatives
 of $\eta$ and $\beta$ with respect to both density and temperature.
 
 
-.. note::
-
-   These are implemented in ``chain_rule`` in
-   ``electron_positron.H``.
-
 
 Implementation of chain rule
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -53,21 +48,38 @@ $$f(\eta(\rho, T), \beta(T))$$
 
 The first derivatives are 
 
+.. math::
+
+   \left . \frac{\partial f}{\partial \rho} \right |_T &= \left .\frac{\partial f}{\partial \eta} \right |_\beta
+                                                          \left .\frac{\partial \eta}{\partial \rho} \right |_T \\
+   \left . \frac{\partial f}{\partial T} \right |_\rho &= \left .\frac{\partial f}{\partial \eta} \right |_\beta
+                                                          \left .\frac{\partial \eta}{\partial T} \right |_\rho
+                                                          \left .\frac{\partial f}{\partial \beta} \right |_\eta
+                                                          \left .\frac{\partial \beta}{\partial T} \right |_\rho
+
+.. note::
+
+   These and the high-order derivatves implemented in ``chain_rule()`` in
+   ``electron_positron.H``.
 
 
 Derivatives of $\eta$ and $\beta$ with respect to $\rho$, $T$
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Since
+For the chain rule, we need $\partial \eta / \partial T$, $\partial \eta /\partial \rho$, and the higher-order derivatives.
+We also need the derivative of $\beta$, which is trivial since it a constant multiplied by $T$:
 
 $$\beta = \frac{kT}{m_e c^2}$$
 
-we have
+giving:
 
 .. math::
 
+   \boxed{
+   \begin{aligned}
    \frac{\partial \beta}{\partial T} &= \frac{k}{m_e c^2} \\
    \frac{\partial \beta}{\partial \rho} &= 0
+   \end{aligned}
+   }
 
 with no higher derivatives.
 
@@ -75,11 +87,52 @@ To compute the derivatives of $\eta$, we start with the charge balance:
 
 $$\rho N_A Y_e  = n^-(\eta,\beta) - n^+(\eta, \beta)$$
 
+Differentiating with respect to $T$ gives:
+
+.. math::
+
+   \left . \frac{\partial n^-}{\partial \eta} \right |_\beta \left . \frac{\partial \eta}{\partial T} \right |_\rho
+     - \left . \frac{\partial n^-}{\partial \beta} \right |_\eta \left . \frac{\partial \beta}{\partial T} \right |_\rho
+     - \left . \frac{\partial n^+}{\partial \eta} \right |_\beta \left . \frac{\partial \eta}{\partial T} \right |_\rho
+     + \left . \frac{\partial n^+}{\partial \beta} \right |_\eta \left . \frac{\partial \beta}{\partial T} \right |_\rho = 0
+
+which can be solved as:
+
+.. math::
+
+   \boxed{
+   \left . \frac{\partial \eta}{\partial T} \right |_\rho =
+         \frac{\left ( - \left . \frac{\partial n^-}{\partial \beta} \right |_\eta +
+                         \left . \frac{\partial n^+}{\partial \beta} \right |_\eta \right )
+               \left . \frac{\partial \beta}{\partial T} \right |_\rho}
+         { \left . \frac{\partial n^-}{\partial \eta} \right |_\beta
+          -\left . \frac{\partial n^+}{\partial \eta} \right |_\beta}
+    }
+
+Instead differentiating with respect to $\rho$ gives:
+
+.. math::
+
+   \left . \frac{\partial n^-}{\partial \eta} \right |_\beta \left . \frac{\partial \eta}{\partial \rho} \right |_T
+    - \left . \frac{\partial n^+}{\partial \eta} \right |_\beta \left . \frac{\partial \eta}{\partial \rho} \right |_T = N_A Y_e
+
+which gives:
+
+.. math::
+
+   \boxed{
+   \left . \frac{\partial \eta}{\partial \rho} \right |_T = \frac{N_A Y_e}
+         { \left . \frac{\partial n^-}{\partial \eta} \right |_\beta
+          -\left . \frac{\partial n^+}{\partial \eta} \right |_\beta}
+   }
 
 .. note::
 
-   These are implemented in ``get_eta_thermo_derivs`` in
-   ``electron_positron.H``.
+   These and the higher-order derivatives are implemented in
+   ``get_eta_thermo_derivs()`` in ``electron_positron.H``.
+   They require the derivatives of $n^-$ and $n^+$ with respect
+   to $\eta$ and $\beta$, which are formed using ``get_func_eta_beta_derivs()``
+   described in the next section.
 
 Derivatives of $q^\pm$ with respect to $\eta$ and $\beta$
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
