@@ -144,11 +144,46 @@ which gives:
 Derivatives of $q^\pm$ with respect to $\eta$ and $\beta$
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+The final piece we need is the derivative of our $q^\pm$ with respect to $\eta$ and $\beta$.
+
+First the electron quantities.  Differentiating $q^-$ with respect to $\eta$ gives:
+
+.. math::
+
+   \boxed{
+   \left . \frac{\partial q^-}{\partial \eta} \right |_\beta = A \beta^{p/2}
+        \left (\left . \frac{\partial F_k}{\partial \eta} \right |_\beta +
+             c \beta \left . \frac{\partial F_{k+1}}{\partial \eta} \right |_\beta \right )
+   }
+
+and differentiating with respect to $\beta$ gives:
+
+.. math::
+
+   \boxed{
+   \begin{aligned}
+   \left . \frac{\partial q^-}{\partial \beta} \right |_\eta =\
+      &A \frac{p}{2}\beta^{p/2-1} (F_k + c \beta F_{k+1}) + \\
+      &A \beta^{p/2}  \left (\left . \frac{\partial F_k}{\partial \beta} \right |_\eta +
+             c \beta \left . \frac{\partial F_{k+1}}{\partial \beta} \right |_\beta 
+             + c F_{k+1} \right )
+   \end{aligned}
+   }
 
 
+For the positrons, $q^+$ with respect to $\eta$ gives:
 
+.. math::
+
+   \boxed{
+   \left . \frac{\partial q^+}{\partial \eta} \right |_\beta = -A \beta^{p/2}
+        \left (\left . \frac{\partial \tilde{F}_k}{\partial \tilde{\eta}} \right |_\beta +
+             c \beta \left . \frac{\partial \tilde{F}_{k+1}}{\partial \tilde{\eta}} \right |_\beta \right )
+   }
+
+where we use the notation $\tilde{F}_k$ to mean $F_k(\tilde{\eta}, \beta)$.
 
 .. note::
 
-   These are implemented in ``get_func_eta_beta_derivs`` in
-   ``electron_positron.H``.
+   These and the higher-order derivatives 1are implemented in
+   ``get_func_eta_beta_derivs()`` in ``electron_positron.H``.
