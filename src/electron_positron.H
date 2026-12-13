@@ -122,9 +122,9 @@ inline auto get_eta_beta_derivs(const T A, const T c, const T p, const T beta,
     //
     // w = A β**(p/2) (F_x(-η - 2/β, β) + c β F_y(-η - 2/β, β))
 
-    // Here we compute the η and β first- and second-derivatives of
-    // both quantities.  These are then used via the chain rule to
-    // find the thermodynamic derivatives.
+    // Here we compute the η and β first-, second-, and
+    // third-derivatives of both quantities.  These are then used via
+    // the chain rule to find the thermodynamic derivatives.
 
     static_assert(deriv_level >= 1 && deriv_level <= 3);
 
@@ -259,9 +259,9 @@ inline auto get_eta_thermo_derivs(const T Ye,
                                   const EtaBetaDerivs<T>& dn_e, const EtaBetaDerivs<T>& dn_pos)
     -> RhoTDerivs<T>
 {
-    // Compute the first- and second-derivatives of η with respect to
-    // ρ and T.  This requires the derivatives of n⁻ and n⁺ with
-    // respect to η and β.
+    // Compute the first-, second-, and third-derivatives of η with
+    // respect to ρ and T.  This requires the derivatives of n⁻ and n⁺
+    // with respect to η and β.
 
     static_assert(deriv_level >= 1 && deriv_level <= 3);
 
