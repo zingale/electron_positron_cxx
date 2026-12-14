@@ -1,6 +1,5 @@
-Overview of the EOS
-===================
-
+Electron-Positron Thermodynamics
+================================
 
 Fermi-Dirac distribution
 ------------------------
