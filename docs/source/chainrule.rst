@@ -99,9 +99,9 @@ Differentiating with respect to $T$ gives:
 .. math::
 
    \left . \frac{\partial n^-}{\partial \eta} \right |_\beta \left . \frac{\partial \eta}{\partial T} \right |_\rho
-     - \left . \frac{\partial n^-}{\partial \beta} \right |_\eta \left . \frac{\partial \beta}{\partial T} \right |_\rho
+     + \left . \frac{\partial n^-}{\partial \beta} \right |_\eta \left . \frac{\partial \beta}{\partial T} \right |_\rho
      - \left . \frac{\partial n^+}{\partial \eta} \right |_\beta \left . \frac{\partial \eta}{\partial T} \right |_\rho
-     + \left . \frac{\partial n^+}{\partial \beta} \right |_\eta \left . \frac{\partial \beta}{\partial T} \right |_\rho = 0
+     - \left . \frac{\partial n^+}{\partial \beta} \right |_\eta \left . \frac{\partial \beta}{\partial T} \right |_\rho = 0
 
 which can be solved as:
 
@@ -165,7 +165,7 @@ and differentiating with respect to $\beta$ gives:
    \left . \frac{\partial q^-}{\partial \beta} \right |_\eta =\
       &A \frac{p}{2}\beta^{p/2-1} (F_k + c \beta F_{k+1}) + \\
       &A \beta^{p/2}  \left (\left . \frac{\partial F_k}{\partial \beta} \right |_\eta +
-             c \beta \left . \frac{\partial F_{k+1}}{\partial \beta} \right |_\beta 
+             c \beta \left . \frac{\partial F_{k+1}}{\partial \beta} \right |_\eta 
              + c F_{k+1} \right )
    \end{aligned}
    }
@@ -190,7 +190,8 @@ Differentiating with respect to $\beta$ gives:
    \begin{aligned}
    \left . \frac{\partial q^+}{\partial \beta} \right |_\eta = \frac{1}{2} A \beta^{-2}
         \Biggl \{ &\beta^{p/2+1} \left [ c(p+2) \beta \tilde{F}_{k+1} + p \tilde{F}_k \right ] + \\
-                 &2 \beta^{p/2} \biggl [ \beta^2 \left ( \left . \frac{\partial \tilde{F}_k}{\partial \beta} \right |_\eta                                      + c \beta \left . \frac{\partial \tilde{F}_{k+1}}{\partial \beta} \right |_\eta \right ) + 
+                 &2 \beta^{p/2} \biggl [ \beta^2 \left ( \left . \frac{\partial \tilde{F}_k}{\partial \beta} \right |_{\tilde{\eta}}
+                                      + c \beta \left . \frac{\partial \tilde{F}_{k+1}}{\partial \beta} \right |_{\tilde{\eta}} \right ) + 
                  2 \left ( \left . \frac{\partial \tilde{F}_k}{\partial \tilde{\eta}} \right |_\beta + c \beta \left . \frac{\partial \tilde{F}_{k+1}}{\partial \tilde{\eta}} \right |_\beta \right ) \biggr ] \Biggr \}
     \end{aligned}
     }
