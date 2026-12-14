@@ -3,7 +3,7 @@ name: Test MacOS compilation
 on: [pull_request]
 jobs:
   macos-compilation:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
