@@ -37,10 +37,6 @@ Ultimately, we want the derivatives with respect to density and temperature.
 Given the form above, this means that we need to know the derivatives
 of $\eta$ and $\beta$ with respect to both density and temperature.
 
-
-
-Implementation of chain rule
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 For a function $f$, we can compute the derivatives with respect
 to $\rho$ and $T$ through the intermediate $\eta$ and $\beta$
 dependence, by thinking of $f$ as:
@@ -69,9 +65,21 @@ The first derivatives are
    These and the high-order derivatves implemented in ``chain_rule()`` in
    ``electron_positron.H``.
 
+We use these for any of our thermodynamic quantities.  For example, for electron pressure, we'd have $f \rightarrow p^-$
+and get:
+
+.. math::
+
+We will see how to compute :math:`\partial \eta/\partial \rho |_T`, :math:`\partial \eta/\partial T _\rho`, and :math:`\partial \beta /\partial T|_\rho`
+in :ref:`sec:eta_beta_derivs`.
+
+We will see how to compute :math:`\partial p^-/\partial \eta |_\beta` and :math:`\partial p^-/\partial \beta |_\eta` in :ref:`sec:thermo_derivs`.
+
+.. _sec:eta_beta_derivs:
 
 Derivatives of $\eta$ and $\beta$ with respect to $\rho$, $T$
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+-------------------------------------------------------------
+
 For the chain rule, we need $\partial \eta / \partial T$, $\partial \eta /\partial \rho$, and the higher-order derivatives.
 We also need the derivative of $\beta$, which is trivial since it a constant multiplied by $T$:
 
@@ -141,8 +149,10 @@ which gives:
    to $\eta$ and $\beta$, which are formed using ``get_func_eta_beta_derivs()``
    described in the next section.
 
+.. _sec:thermo_derivs:
+
 Derivatives of $q^\pm$ with respect to $\eta$ and $\beta$
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+---------------------------------------------------------
 
 The final piece we need is the derivative of our $q^\pm$ with respect to $\eta$ and $\beta$.
 
