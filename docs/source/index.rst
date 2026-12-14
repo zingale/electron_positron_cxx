@@ -17,6 +17,7 @@
    :hidden:
 
    precision-quadrature
+   unit-tests
 
 .. toctree::
    :maxdepth: 3

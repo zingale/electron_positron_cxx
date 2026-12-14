@@ -1,4 +1,4 @@
-# tests
+# Unit Tests
 
 The following tests exercise different parts of the EOS algorithm:
 
