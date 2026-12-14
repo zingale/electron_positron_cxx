@@ -10,6 +10,14 @@
    eos-basics
    chainrule
 
+
+.. toctree::
+   :maxdepth: 3
+   :caption: Using the Code
+   :hidden:
+
+   precision-quadrature
+
 .. toctree::
    :maxdepth: 3
    :caption: Derivations
