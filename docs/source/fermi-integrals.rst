@@ -33,3 +33,13 @@ to ensure accurate computation of the derivatives.
 The ``FermiIntegral`` class in ``fermi_integrals`` manages the computation
 for a single value of $\eta$ and $\beta$.
 
+
+Generating quadrature nodes and weights
+---------------------------------------
+
+The quadrature nodes and weights are computed with 100-digit precision
+using Sympy, with the notebook ``tools/generate_quadrature_weights.ipynb``.
+
+.. note::
+
+   This can be very slow to run for large numbers of quadrature points.
