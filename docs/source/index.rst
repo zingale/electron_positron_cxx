@@ -9,6 +9,15 @@
 
    eos-basics
    chainrule
+   fermi-integrals
+
+.. toctree::
+   :maxdepth: 3
+   :caption: Using the Code
+   :hidden:
+
+   precision-quadrature
+   unit-tests
 
 .. toctree::
    :maxdepth: 3
