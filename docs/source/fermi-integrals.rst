@@ -30,7 +30,7 @@ up to third-order in $\eta$ and $\beta$.  These analytic kernels are
 integrated separately, instead of relying on differencing or autodiff
 to ensure accurate computation of the derivatives.
 
-The ``FermiIntegral`` class in ``fermi_integrals`` manages the computation
+The :cpp-source:`FermiIntegral` class manages the computation
 for a single value of $\eta$ and $\beta$.
 
 
