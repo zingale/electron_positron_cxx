@@ -1,3 +1,126 @@
 Precision and Quadrature
 ========================
 
+Floating-point precision
+------------------------
+
+A ``real_t`` type is defined in ``real_type.H`` and is used
+for the floating-point type.  This is set at compile-time based
+on the ``PRECISION`` make variable.
+
+Four different floating-point precisions are supported:
+
+* 64-bit : this is the standard C++ ``double``.  This is 
+
+* 80-bit : this is available on x86 architectures as ``long double``.  It gets about
+  3 significant digits more precision.
+
+  .. note::
+
+     Intel-based processors (via the `x87 floating point unit <https://en.wikipedia.org/wiki/X87>`_) have
+     direct hardware support for 80-bit math, so this precision is fast.
+
+  This is enabled by compiling with ``PRECISION=LOG_DOUBLE``.
+
+  .. warning::
+
+     On ARM-based Macs, this will give the same precision as 64-bit.
+
+* 128-bit : this is implemented using ``__float128`` and `libquadmath <https://gcc.gnu.org/onlinedocs/libquadmath/>`_.
+
+  This is enabled by compiling with ``PRECISION=FLOAT128``.
+
+  .. warning::
+
+     apple-clang does not support ``__float128``, so on a Mac, you
+     need to install the latest GCC via ``brew`` and build with ``CXX=g++-15``
+     (for GCC 15).
+
+* 256-bit : this is implement using the `Boost library <https://www.boost.org/>`_ and
+  ``boost::multiprecision``.
+
+  This is enabled by compiling with ``PRECISION=BOOST256``.
+
+
+Checking floating point properties
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You can use ``tests/test_precision.cpp`` to check the precision on your computer.  This
+is built (e.g. for 80-bit precision) as:
+
+.. prompt:: bash
+
+   cd tests
+   make PRECISION=LONG_DOUBLE
+
+and then run as:
+
+.. prompt:: bash
+
+   ./test_precision
+
+This will report both the data size and floating point properties as well as test out
+the printing functions.
+
+The floating point properties are:
+
+.. list-table::
+   :header-rows: 1
+
+   * - type
+     - storage bytes
+     - machine ε
+     - min exponent
+     - max exponent
+   * - ``double``
+     - 8
+     - 2.220e-16
+     - 10**-307
+     - 10**308
+   * - ``long double``
+     - 16
+     - 1.084e-19
+     - 10**-4931
+     - 10**4932
+   * - ``__float128``
+     - 16
+     - 1.926e-34
+     - 10**-4931
+     - 10**4932
+   * - Boost 256-bit
+     - 64
+     - 9.056-72
+     - 10**-78862
+     - 10**78862
+
+.. note::
+
+   GCC uses a 16-byte memory slot to hold the 80-bit ``long double``, with padding to align
+   to memory boundaries.  This still uses the hardware support for 80-bit precision.
+
+   Boost has overhead for storing the 256-bit floating point in its implementation.
+
+Initializing constants
+^^^^^^^^^^^^^^^^^^^^^^
+
+The ``real_type.H`` provides several tools for initializing ``real_t`` constants
+with the correct precision:
+
+* ``str_to_real()`` : This takes a ``const char*`` and converts it to a ``real_t``
+  using the casting appropriate for the data type.
+
+* ``_rt`` suffix : Writing a number like ``0.1_rt`` will initialize the literal
+  with the full precision of the ``real_t``.
+
+  For 128- and 256-bit types, it works by interpreting the literal as
+  a character pack and then uses the ``str_to_real()`` function to
+  return a constant.
+
+.. important::
+
+   Literals cannot be ``constexpr`` because of the way we support 128-bit and 256-bit
+   precision.
+
+Printing different precisions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
