@@ -121,6 +121,38 @@ with the correct precision:
    Literals cannot be ``constexpr`` because of the way we support 128-bit and 256-bit
    precision.
 
+
 Printing different precisions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``util.H`` provides several functions for printing a ``real_t``.
+
+.. important::
+
+   ``std::cout`` does not work with ``__float128`` directly.
+   We provide a ``println()`` function for printing.
+
+.. important::
+
+   Output is cast to ``long double`` for all types, which means that while
+   computation can be done at higher precision, the outputted results may
+   be reduced to 80-bit precision.
+
+The main interfaces are:
+
+* ``util::println()`` : this uses ``std::println`` and takes a format
+  string in the style of ``std::format``.  The main job of this wrapper
+  is to cast 256-bit real into a type that can work with ``std::println``
+
+* ``util::format()`` : this returns a ``std::string`` given a format string
+  in the style of ``std::format``.
+
+A few interfaces add ANSI color codes to the output:
+
+* ``util:green_println()`` : color the text green
+
+* ``util:red_println()`` : color the text red
+
+* ``util::threshold_println()`` : this takes a value and colors the output
+  red if the value is larger than 1.e-10.
 
