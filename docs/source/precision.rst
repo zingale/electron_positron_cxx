@@ -1,8 +1,5 @@
-Precision and Quadrature
+Floating-Point Precision
 ========================
-
-Floating-point precision
-------------------------
 
 A ``real_t`` type is defined in ``real_type.H`` and is used
 for the floating-point type.  This is set at compile-time based
@@ -45,7 +42,7 @@ Four different floating-point precisions are supported:
 
 
 Checking floating point properties
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------
 
 You can use ``tests/test_precision.cpp`` to check the precision on your computer.  This
 is built (e.g. for 80-bit precision) as:
@@ -108,7 +105,7 @@ The floating point properties are:
    Boost has overhead for storing the 256-bit floating point in its implementation.
 
 Initializing constants
-^^^^^^^^^^^^^^^^^^^^^^
+----------------------
 
 The ``real_type.H`` provides several tools for initializing ``real_t`` constants
 with the correct precision:
@@ -128,8 +125,15 @@ with the correct precision:
    builds and cannot initialize a ``constexpr`` variable.
 
 
+Math functions
+--------------
+
+``mp_math.H`` provides wrappers for all of the math library functions needed
+by the EOS.  These should be used in place of the standard library version.
+E.g., use ``mp::pow(x, y)`` instead of ``std::pow(x, y)``.
+
 Printing different precisions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+-----------------------------
 
 ``util.H`` provides several functions for printing a ``real_t``.
 
