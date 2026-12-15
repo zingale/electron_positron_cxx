@@ -114,19 +114,18 @@ The ``real_type.H`` provides several tools for initializing ``real_t`` constants
 with the correct precision:
 
 * ``str_to_real_t()`` : This takes a ``const char*`` and converts it to a ``real_t``
-  using the casting appropriate for the data type.
+  using the parser appropriate for the data type.
 
 * ``_rt`` suffix : Writing a number like ``0.1_rt`` will initialize the literal
   with the full precision of the ``real_t``.
 
-  For 128- and 256-bit types, it works by interpreting the literal as
-  a character pack and then uses the ``str_to_real_t()`` function to
-  return a constant.
+  For 128- and 256-bit types, floating-point literals are interpreted as
+  a character pack and then parsed using ``str_to_real_t()``.
 
 .. important::
 
-   Literals cannot be ``constexpr`` because of the way we support 128-bit and 256-bit
-   precision.
+   Floating-point ``_rt`` literals are parsed at runtime in 128- and 256-bit
+   builds and cannot initialize a ``constexpr`` variable.
 
 
 Printing different precisions
@@ -141,16 +140,15 @@ Printing different precisions
 
 .. important::
 
-   Boost 256-bit precision and ``_float128`` on Clang / ARM casts to
-   ``long double`` for all types, which means that while computation
-   can be done at higher precision, the outputted results may be
-   reduced to 80-bit precision.
+   In Boost 256-bit builds and in ``__float128`` builds with Clang or on
+   AArch64, the printing helpers cast ``real_t`` arguments to ``long double``.
+   This can reduce the precision and range of the output to those of the
+   platform's ``long double``.
 
 The main interfaces are:
 
 * ``util::println()`` : this uses ``std::println`` and takes a format
-  string in the style of ``std::format``.  The main job of this wrapper
-  is to cast 256-bit real into a type that can work with ``std::println``
+  string in the style of ``std::format``.
 
 * ``util::format()`` : this returns a ``std::string`` given a format string
   in the style of ``std::format``.
@@ -162,5 +160,5 @@ A few interfaces add ANSI color codes to the output:
 * ``util::red_println()`` : color the text red
 
 * ``util::threshold_println()`` : this takes a value, ``val``, and colors the output
-  red if the ``abs(val) > 1.e-10_rt``.
+  red if ``abs(val) > 1.e-10``.
 
