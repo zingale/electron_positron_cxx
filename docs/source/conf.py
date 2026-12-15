@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path.cwd().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 
 # -- General configuration ------------------------------------------------
@@ -45,7 +46,8 @@ extensions = ['sphinx.ext.autodoc',
               'sphinx_mdinclude',
               'sphinx_design',
               'myst_nb',
-              'sphinx.ext.napoleon']
+              'sphinx.ext.napoleon',
+              'cpp_source']
 
 
 # bibtex

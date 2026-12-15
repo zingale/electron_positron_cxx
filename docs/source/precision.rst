@@ -1,7 +1,7 @@
 Floating-Point Precision
 ========================
 
-A ``real_t`` type is defined in ``real_type.H`` and is used
+A ``real_t`` type is defined in :cpp-source:`real_type.H` and is used
 for the floating-point type.  This is set at compile-time based
 on the ``PRECISION`` make variable.
 
@@ -107,17 +107,17 @@ The floating point properties are:
 Initializing constants
 ----------------------
 
-The ``real_type.H`` provides several tools for initializing ``real_t`` constants
+The :cpp-source:`real_type.H` provides several tools for initializing ``real_t`` constants
 with the correct precision:
 
-* ``str_to_real_t()`` : This takes a ``const char*`` and converts it to a ``real_t``
-  using the parser appropriate for the data type.
+* :cpp-source:`str_to_real_t() <real_type.H:str_to_real_t()>` : This takes a
+  ``const char*`` and converts it to a ``real_t`` using the parser appropriate for the data type.
 
 * ``_rt`` suffix : Writing a number like ``0.1_rt`` will initialize the literal
   with the full precision of the ``real_t``.
 
   For 128- and 256-bit types, floating-point literals are interpreted as
-  a character pack and then parsed using ``str_to_real_t()``.
+  a character pack and then parsed using :cpp-source:`str_to_real_t() <real_type.H:str_to_real_t()>`.
 
 .. important::
 
@@ -128,19 +128,19 @@ with the correct precision:
 Math functions
 --------------
 
-``mp_math.H`` provides wrappers for all of the math library functions needed
+:cpp-source:`mp_math.H` provides wrappers for all of the math library functions needed
 by the EOS.  These should be used in place of the standard library version.
-E.g., use ``mp::pow(x, y)`` instead of ``std::pow(x, y)``.
+E.g., use :cpp-source:`mp::pow(x, y) <mp_math.H:pow()>` instead of ``std::pow(x, y)``.
 
 Printing different precisions
 -----------------------------
 
-``util.H`` provides several functions for printing a ``real_t``.
+:cpp-source:`util.H` provides several functions for printing a ``real_t``.
 
 .. important::
 
    ``std::cout`` does not work with ``__float128`` directly.
-   We provide a ``println()`` function for printing.
+   We provide a :cpp-source:`println() <util.H:println()>` function for printing.
 
 .. important::
 
@@ -151,18 +151,18 @@ Printing different precisions
 
 The main interfaces are:
 
-* ``util::println()`` : this uses ``std::println`` and takes a format
+* :cpp-source:`util::println() <util.H:println()>` : this uses ``std::println`` and takes a format
   string in the style of ``std::format``.
 
-* ``util::format()`` : this returns a ``std::string`` given a format string
+* :cpp-source:`util::format() <util.H:format()>` : this returns a ``std::string`` given a format string
   in the style of ``std::format``.
 
 A few interfaces add ANSI color codes to the output:
 
-* ``util::green_println()`` : color the text green
+* :cpp-source:`util::green_println() <util.H:green_println()>` : color the text green
 
-* ``util::red_println()`` : color the text red
+* :cpp-source:`util::red_println() <util.H:red_println()>` : color the text red
 
-* ``util::threshold_println()`` : this takes a value, ``val``, and colors the output
-  red if ``abs(val) > 1.e-10``.
+* :cpp-source:`util::threshold_println() <util.H:threshold_println()>` : this takes a
+  value, ``val``, and colors the output red if ``abs(val) > 1.e-10``.
 
