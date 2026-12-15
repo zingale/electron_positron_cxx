@@ -1,3 +1,0 @@
-Precision and Quadrature
-========================
-

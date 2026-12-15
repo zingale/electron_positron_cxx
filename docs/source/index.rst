@@ -16,7 +16,8 @@
    :caption: Using the Code
    :hidden:
 
-   precision-quadrature
+   precision
+   quadrature
    unit-tests
 
 .. toctree::
