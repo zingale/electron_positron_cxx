@@ -62,8 +62,9 @@ The first derivatives are
 
 .. note::
 
-   These and the high-order derivatves implemented in ``chain_rule()`` in
-   ``electron_positron.H``.
+   These and the high-order derivatves implemented in
+   :cpp-source:`chain_rule <electron_positron.H:chain_rule()>` in
+   :cpp-source:`electron_positron.H`.
 
 We use these for any of our thermodynamic quantities.  For example, for electron pressure, we'd have $f \rightarrow p^-$
 and get:
@@ -77,8 +78,8 @@ We will see how to compute :math:`\partial p^-/\partial \eta |_\beta` and :math:
 
 .. _sec:eta_beta_derivs:
 
-Derivatives of $\eta$ and $\beta$ with respect to $\rho$, $T$
--------------------------------------------------------------
+Derivatives of η and β with respect to ρ, T
+-------------------------------------------
 
 For the chain rule, we need $\partial \eta / \partial T$, $\partial \eta /\partial \rho$, and the higher-order derivatives.
 We also need the derivative of $\beta$, which is trivial since it a constant multiplied by $T$:
@@ -144,15 +145,16 @@ which gives:
 .. note::
 
    These and the higher-order derivatives are implemented in
-   ``get_eta_thermo_derivs()`` in ``electron_positron.H``.
+   :cpp-source:`get_eta_thermo_derivs <electron_positron.H:get_eta_thermo_derivs()>` in :cpp-source:`electron_positron.H`.
    They require the derivatives of $n^-$ and $n^+$ with respect
-   to $\eta$ and $\beta$, which are formed using ``get_func_eta_beta_derivs()``
+   to $\eta$ and $\beta$, which are formed using
+   :cpp-source:`get_func_eta_beta_derivs <electron_positron.H:get_func_eta_beta_derivs()>`
    described in the next section.
 
 .. _sec:thermo_derivs:
 
-Derivatives of $q^\pm$ with respect to $\eta$ and $\beta$
----------------------------------------------------------
+Derivatives of q⁺/q⁻ with respect to η and β
+--------------------------------------------
 
 The final piece we need is the derivative of our $q^\pm$ with respect to $\eta$ and $\beta$.
 
@@ -210,6 +212,6 @@ Differentiating with respect to $\beta$ gives:
 .. note::
 
    These and the higher-order derivatives 1are implemented in
-   ``get_func_eta_beta_derivs()`` in ``electron_positron.H``.
+   :cpp-source:`get_func_eta_beta_derivs <electron_positron.H:get_func_eta_beta_derivs()>` in :cpp-source:`electron_positron.H`.
 
 

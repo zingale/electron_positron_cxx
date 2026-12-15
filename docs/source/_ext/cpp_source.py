@@ -1,7 +1,16 @@
 """Sphinx role for linking C++ headers and declarations to GitHub.
 
-Use :cpp-source:`FermiIntegral` for a class, :cpp-source:`real_type.H` for a
-header, or :cpp-source:`mp::pow() <mp_math.H:pow()>` for a function.
+A bare identifier searches for a class or struct declaration in src/*.H.
+    :cpp-source:`FermiIntegral`
+
+A filename ending in .H links to the whole header in src/.
+    :cpp-source:`real_type.H`
+
+A function target must include the header name, a colon, and the function
+name followed by empty parentheses. Use the explicit title syntax to choose
+what readers see in the link.
+    :cpp-source:`chain_rule <electron_positron.H:chain_rule()>`
+
 The build links to the header or declaration in the committed revision.
 """
 
