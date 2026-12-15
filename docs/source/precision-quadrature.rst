@@ -10,7 +10,9 @@ on the ``PRECISION`` make variable.
 
 Four different floating-point precisions are supported:
 
-* 64-bit : this is the standard C++ ``double``.  This is 
+* 64-bit : this is the standard C++ ``double``.
+
+  This is enabled by compiling with ``PRECISION=DOUBLE``.
 
 * 80-bit : this is available on x86 architectures as ``long double``.  It gets about
   3 significant digits more precision.
@@ -20,7 +22,7 @@ Four different floating-point precisions are supported:
      Intel-based processors (via the `x87 floating point unit <https://en.wikipedia.org/wiki/X87>`_) have
      direct hardware support for 80-bit math, so this precision is fast.
 
-  This is enabled by compiling with ``PRECISION=LOG_DOUBLE``.
+  This is enabled by compiling with ``PRECISION=LONG_DOUBLE``.
 
   .. warning::
 
@@ -51,13 +53,18 @@ is built (e.g. for 80-bit precision) as:
 .. prompt:: bash
 
    cd tests
-   make PRECISION=LONG_DOUBLE
+   make -B PRECISION=LONG_DOUBLE
 
 and then run as:
 
 .. prompt:: bash
 
    ./test_precision
+
+.. tip::
+
+   The ``-B`` flag forces a rebuild in case the precision changes.  You can also
+   do ``make clean`` before rebuilding.
 
 This will report both the data size and floating point properties as well as test out
 the printing functions.
@@ -89,7 +96,7 @@ The floating point properties are:
      - 10**4932
    * - Boost 256-bit
      - 64
-     - 9.056-72
+     - 9.056e-72
      - 10**-78862
      - 10**78862
 
@@ -106,14 +113,14 @@ Initializing constants
 The ``real_type.H`` provides several tools for initializing ``real_t`` constants
 with the correct precision:
 
-* ``str_to_real()`` : This takes a ``const char*`` and converts it to a ``real_t``
+* ``str_to_real_t()`` : This takes a ``const char*`` and converts it to a ``real_t``
   using the casting appropriate for the data type.
 
 * ``_rt`` suffix : Writing a number like ``0.1_rt`` will initialize the literal
   with the full precision of the ``real_t``.
 
   For 128- and 256-bit types, it works by interpreting the literal as
-  a character pack and then uses the ``str_to_real()`` function to
+  a character pack and then uses the ``str_to_real_t()`` function to
   return a constant.
 
 .. important::
@@ -134,9 +141,10 @@ Printing different precisions
 
 .. important::
 
-   Output is cast to ``long double`` for all types, which means that while
-   computation can be done at higher precision, the outputted results may
-   be reduced to 80-bit precision.
+   Boost 256-bit precision and ``_float128`` on Clang / ARM casts to
+   ``long double`` for all types, which means that while computation
+   can be done at higher precision, the outputted results may be
+   reduced to 80-bit precision.
 
 The main interfaces are:
 
@@ -149,10 +157,10 @@ The main interfaces are:
 
 A few interfaces add ANSI color codes to the output:
 
-* ``util:green_println()`` : color the text green
+* ``util::green_println()`` : color the text green
 
-* ``util:red_println()`` : color the text red
+* ``util::red_println()`` : color the text red
 
-* ``util::threshold_println()`` : this takes a value and colors the output
-  red if the value is larger than 1.e-10.
+* ``util::threshold_println()`` : this takes a value, ``val``, and colors the output
+  red if the ``abs(val) > 1.e-10_rt``.
 
