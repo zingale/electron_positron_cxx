@@ -1,0 +1,1923 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Electron degeneracy derivatives &#8212; electron_positron_cxx  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/myfile.css?v=4fe6c05f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa7b67c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"maxBuffer": 51200}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'derivations/degenerate_derivatives';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/download_patch.js?v=929be65e"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="References" href="../zreferences.html" />
+    <link rel="prev" title="Unit Tests" href="../unit-tests.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.6" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/rt_small.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/rt_small.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">electron_positron_cxx
+1.0.6</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../eos-basics.html">Electron-Positron Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chainrule.html">Derivatives and the Chain Rule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fermi-integrals.html">Computing the Fermi Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../eos-class.html"><code class="docutils literal notranslate"><span class="pre">ElectronPositronEOS</span></code> Class</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Using the Code</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../precision.html">Floating-Point Precision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quadrature.html">Quadrature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unit-tests.html">Unit Tests</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Derivations</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Electron degeneracy derivatives</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../zreferences.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx/blob/main/Docs/source/derivations/degenerate_derivatives.ipynb?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button dropdown-item"
+   title="Show source"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+<span class="btn__text-container">Show source</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx/edit/main/Docs/source/derivations/degenerate_derivatives.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx/issues/new?title=Issue%20on%20page%20%2Fderivations/degenerate_derivatives.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/derivations/degenerate_derivatives.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Electron degeneracy derivatives</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-the-dependencies">Setup the dependencies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-of-eta-with-respect-to-rho-and-t">Derivatives of <span class="math notranslate nohighlight">\(\eta\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-eta-partial-t">Compute <span class="math notranslate nohighlight">\(\partial \eta/\partial T\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-eta-partial-rho">Compute <span class="math notranslate nohighlight">\(\partial \eta / \partial \rho\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-2-eta-partial-t-2">Compute <span class="math notranslate nohighlight">\(\partial^2 \eta/\partial T^2\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-2-eta-partial-rho-partial-t">Compute <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial \rho \partial T\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-2-eta-partial-rho-2">Compute <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial \rho^2\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-t-3">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T^3\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-t-2-partial-rho">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T^2 \partial \rho\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-t-partial-rho-2">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T \partial \rho^2\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-rho-3">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial \rho^3\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-of-the-n-e-and-n-p-with-respect-to-eta-and-beta">Derivatives of the <span class="math notranslate nohighlight">\(n_e\)</span> and <span class="math notranslate nohighlight">\(n_p\)</span> with respect to <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#first-n-e">First <span class="math notranslate nohighlight">\(n_e\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#next-n-p">Next, <span class="math notranslate nohighlight">\(n_p\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-derivatives">Second derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chain-rule">Chain Rule</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#first-derivatives">First derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Second derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#third-derivatives">Third derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-thermodynamic-derivatives">Now thermodynamic derivatives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#electrons">electrons</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#positrons">positrons</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entropy">Entropy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">First derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Second derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Third derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enthalpy-derivatives">Enthalpy derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helmholtz-free-energy">Helmholtz free energy</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="electron-degeneracy-derivatives">
+<h1>Electron degeneracy derivatives<a class="headerlink" href="#electron-degeneracy-derivatives" title="Link to this heading">#</a></h1>
+<p>Compute the various thermodynamic derivatives of the electron-positron number density, pressure, and energy.
+In general, each quantity is a function of various Fermi-Dirac integrals of the form:</p>
+<div class="math notranslate nohighlight">
+\[F_k(\eta, \beta) = \int_0^\infty
+           \frac{x^k [1 + (x\beta/2)]^{1/2}}{e^{x-\eta} + 1} dx\]</div>
+<p>where <span class="math notranslate nohighlight">\(\beta = kT / (m_e c^2)\)</span> and <span class="math notranslate nohighlight">\(\eta = (\mu - m_e c^2)/(kT)\)</span></p>
+<p>The expressions we use for <span class="math notranslate nohighlight">\(n_e\)</span>, <span class="math notranslate nohighlight">\(p_e\)</span>, <span class="math notranslate nohighlight">\(e_e\)</span>, and their positron equivalents come from Timmes &amp; Arnett (1999), but note that their expression for <span class="math notranslate nohighlight">\(n_e\)</span> is missing a <span class="math notranslate nohighlight">\(\beta\)</span> factor.</p>
+<p>In general, we compute the derivatives with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span> via the chain rule, which means that we need <span class="math notranslate nohighlight">\(d\eta/d\rho |_T\)</span>, <span class="math notranslate nohighlight">\(d\eta/dT|_\rho\)</span>, and <span class="math notranslate nohighlight">\(d\beta/dT|_\rho = k / (m_e c^2)\)</span> (note that <span class="math notranslate nohighlight">\(d\beta /d\rho|_T = 0)\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_session</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">init_session</span><span class="p">(</span><span class="n">use_latex</span><span class="o">=</span><span class="s2">"mathjax"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>IPython console for SymPy 1.14.0 (Python 3.14.11-64-bit) (ground types: python)
+
+These commands were executed:
+&gt;&gt;&gt; from sympy import *
+&gt;&gt;&gt; x, y, z, t = symbols('x y z t')
+&gt;&gt;&gt; k, m, n = symbols('k m n', integer=True)
+&gt;&gt;&gt; f, g, h = symbols('f g h', cls=Function)
+&gt;&gt;&gt; init_printing()
+
+Documentation can be found at https://docs.sympy.org/1.14.0/
+</pre></div>
+</div>
+</div>
+</div>
+<section id="setup-the-dependencies">
+<h2>Setup the dependencies<a class="headerlink" href="#setup-the-dependencies" title="Link to this heading">#</a></h2>
+<p>We’ll have <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span> be the independent variables.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Independent variables</span>
+<span class="n">rho</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'rho T'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We’ll express <span class="math notranslate nohighlight">\(\eta = \eta(\rho, T)\)</span> and <span class="math notranslate nohighlight">\(\beta = \beta(T)\)</span> (since <span class="math notranslate nohighlight">\(\beta = kT / (m_e c^2)\)</span>).</p>
+<p>When simplifying, we’ll express <span class="math notranslate nohighlight">\(\beta = a T\)</span> to evaluate the derivatives for us.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">real</span><span class="o">=-</span><span class="kc">True</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eta</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">'eta'</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">beta</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">'beta'</span><span class="p">)(</span><span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># for positrons, we will use eta_tilde in the expressions</span>
+<span class="n">eta_tilde_expr</span> <span class="o">=</span> <span class="o">-</span><span class="n">eta</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">beta</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="derivatives-of-eta-with-respect-to-rho-and-t">
+<h2>Derivatives of <span class="math notranslate nohighlight">\(\eta\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span><a class="headerlink" href="#derivatives-of-eta-with-respect-to-rho-and-t" title="Link to this heading">#</a></h2>
+<p>Now, we’ll write the electron and positron densities as functions of the symbol <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dummy variables for the arguments</span>
+<span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'eta beta'</span><span class="p">)</span>
+<span class="n">n_e_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">'n_e'</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+<span class="n">n_p_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">'n_p'</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+
+<span class="c1"># Now substitute eta(rho, T) and beta(T) into n_e and n_p</span>
+<span class="n">n_e_expr</span> <span class="o">=</span> <span class="n">n_e_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">n_p_expr</span> <span class="o">=</span> <span class="n">n_p_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now we want to construct the expression</p>
+<div class="math notranslate nohighlight">
+\[n_e - n_p = N_A \frac{Z}{A} \rho\]</div>
+<p>we’ll do this by defining the left and righthand sides separately.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_expr</span> <span class="o">=</span> <span class="n">n_e_expr</span> <span class="o">-</span> <span class="n">n_p_expr</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">N_A</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'N_A Z A'</span><span class="p">,</span> <span class="n">constant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">rhs_expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">N_A</span> <span class="o">*</span> <span class="n">Z</span> <span class="o">/</span> <span class="n">A</span><span class="p">)</span> <span class="o">*</span> <span class="n">rho</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="compute-partial-eta-partial-t">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial \eta/\partial T\)</span><a class="headerlink" href="#compute-partial-eta-partial-t" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂η/∂T</span>
+<span class="n">deta_dT</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'deta_dT'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">T</span><span class="p">),</span> <span class="n">deta_dT</span><span class="p">)</span>
+<span class="n">deta_dT_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">deta_dT</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">deta_dT_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{a \left(- \left. \frac{\partial}{\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + \left. \frac{\partial}{\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }}\right)}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-eta-partial-rho">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial \eta / \partial \rho\)</span><a class="headerlink" href="#compute-partial-eta-partial-rho" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂η/∂ρ</span>
+<span class="n">deta_drho</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'deta_drho'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">),</span> <span class="n">deta_drho</span><span class="p">)</span>
+<span class="n">deta_drho_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">deta_drho</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">deta_drho_expr</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{N_{A} Z}{A \left(\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right)}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-2-eta-partial-t-2">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^2 \eta/\partial T^2\)</span><a class="headerlink" href="#compute-partial-2-eta-partial-t-2" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂²η/∂T²</span>
+<span class="n">d2eta_dT2</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d2eta_dT2'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">),</span> <span class="n">d2eta_dT2</span><span class="p">)</span>
+<span class="n">d2eta_dT2_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d2eta_dT2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2eta_dT2_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- a^{2} \left. \frac{\partial^{2}}{\partial \xi^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + a^{2} \left. \frac{\partial^{2}}{\partial \xi^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - 2 a \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 2 a \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} + \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-2-eta-partial-rho-partial-t">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial \rho \partial T\)</span><a class="headerlink" href="#compute-partial-2-eta-partial-rho-partial-t" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂²η/∂T∂ρ</span>
+<span class="n">d2eta_dTdrho</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d2eta_dTdrho'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">rho</span><span class="p">),</span> <span class="n">d2eta_dTdrho</span><span class="p">)</span>
+<span class="n">d2eta_dTdrho_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d2eta_dTdrho</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2eta_dTdrho_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\left(- a \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + a \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}\right) \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-2-eta-partial-rho-2">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial \rho^2\)</span><a class="headerlink" href="#compute-partial-2-eta-partial-rho-2" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂²η/∂ρ²</span>
+<span class="n">d2eta_drho2</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d2eta_drho2'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">),</span> <span class="n">d2eta_drho2</span><span class="p">)</span>
+<span class="n">d2eta_drho2_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d2eta_drho2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2eta_drho2_expr</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\left(- \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-3-eta-partial-t-3">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T^3\)</span><a class="headerlink" href="#compute-partial-3-eta-partial-t-3" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂³η/∂T³</span>
+<span class="n">d3eta_dT3</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d3eta_dT3'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">),</span> <span class="n">d3eta_dT3</span><span class="p">)</span>
+<span class="n">d3eta_dT3_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d3eta_dT3</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3eta_dT3_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- a^{3} \left. \frac{\partial^{3}}{\partial \xi^{3}} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + a^{3} \left. \frac{\partial^{3}}{\partial \xi^{3}} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - 3 a^{2} \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \xi^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 3 a^{2} \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \xi^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - 3 a \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 3 a \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - 3 a \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 3 a \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{3} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} + \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{3} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)} - 3 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} + 3 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-3-eta-partial-t-2-partial-rho">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T^2 \partial \rho\)</span><a class="headerlink" href="#compute-partial-3-eta-partial-t-2-partial-rho" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂³η/∂ρ∂T²</span>
+<span class="n">d3eta_drhodT2</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d3eta_drhodT2'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">),</span> <span class="n">d3eta_drhodT2</span><span class="p">)</span>
+<span class="n">d3eta_drhodT2_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d3eta_drhodT2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3eta_drhodT2_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- a^{2} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \xi^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + a^{2} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \xi^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - 2 a \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 2 a \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - 2 a \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{e}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 2 a \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} n_{p}{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} - \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} + \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)} - 2 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} + 2 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} - \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} + \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},T a \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},T a \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-3-eta-partial-t-partial-rho-2">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T \partial \rho^2\)</span><a class="headerlink" href="#compute-partial-3-eta-partial-t-partial-rho-2" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂³η/∂ρ²∂T</span>
+<span class="n">d3eta_drho2dT</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d3eta_drho2dT'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">),</span> <span class="n">d3eta_drho2dT</span><span class="p">)</span>
+<span class="n">d3eta_drho2dT_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d3eta_drho2dT</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3eta_drho2dT_expr</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- \frac{d}{d T} \beta{\left(T \right)} \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \beta{\left(T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{d}{d T} \beta{\left(T \right)} \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \beta{\left(T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{d}{d T} \beta{\left(T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{d}{d T} \beta{\left(T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - 2 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} + 2 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}}\]</div>
+</div>
+</div>
+</section>
+<section id="compute-partial-3-eta-partial-rho-3">
+<h3>Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial \rho^3\)</span><a class="headerlink" href="#compute-partial-3-eta-partial-rho-3" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">lhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">rhs_diff</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">rhs_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+
+<span class="c1"># Solve for ∂³η/∂ρ³</span>
+<span class="n">d3eta_drho3</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'d3eta_drho3'</span><span class="p">)</span>
+<span class="n">lhs_diff_sub</span> <span class="o">=</span> <span class="n">lhs_diff</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">eta</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">),</span> <span class="n">d3eta_drho3</span><span class="p">)</span>
+<span class="n">d3eta_drho3_expr</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">lhs_diff_sub</span> <span class="o">-</span> <span class="n">rhs_diff</span><span class="p">,</span> <span class="n">d3eta_drho3</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3eta_drho3_expr</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\left(- \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - 3 \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 3 \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}}{\frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{e}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} - \frac{\partial}{\partial \eta{\left(\rho,T \right)}} n_{p}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}}\]</div>
+</div>
+</div>
+</section>
+</section>
+<section id="derivatives-of-the-n-e-and-n-p-with-respect-to-eta-and-beta">
+<h2>Derivatives of the <span class="math notranslate nohighlight">\(n_e\)</span> and <span class="math notranslate nohighlight">\(n_p\)</span> with respect to <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span><a class="headerlink" href="#derivatives-of-the-n-e-and-n-p-with-respect-to-eta-and-beta" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We’ll do this in a generic fashion below, which will work for any thermodynamic quantity</p>
+</div>
+<p>To evaluate the above derivatives of <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span>, we need the derivatives of the number density with respect to <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>.</p>
+<p>First let’s define the Fermi functions we’ll need (we’ll include the 5/2 one we need later too)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">F12_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"F_{1/2}"</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+<span class="n">F32_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"F_{3/2}"</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+<span class="n">F52_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"F_{5/2}"</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+
+<span class="n">F12_expr</span> <span class="o">=</span> <span class="n">F12_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">F32_expr</span> <span class="o">=</span> <span class="n">F32_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">F52_expr</span> <span class="o">=</span> <span class="n">F52_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For positrons, we evaluate these with <span class="math notranslate nohighlight">\(\tilde{\eta}\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">F12_tilde_expr</span> <span class="o">=</span> <span class="n">F12_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta_tilde_expr</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">F32_tilde_expr</span> <span class="o">=</span> <span class="n">F32_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta_tilde_expr</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">F52_tilde_expr</span> <span class="o">=</span> <span class="n">F52_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta_tilde_expr</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="first-n-e">
+<h3>First <span class="math notranslate nohighlight">\(n_e\)</span><a class="headerlink" href="#first-n-e" title="Link to this heading">#</a></h3>
+<p>now write out what the number densities are</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">C</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">constant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_e_full</span> <span class="o">=</span> <span class="n">C</span> <span class="o">*</span> <span class="n">beta</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">F12_expr</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">F32_expr</span><span class="p">)</span>
+<span class="n">n_e_full</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle C \left(F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)}\right) \beta^{\frac{3}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p>and we can compute the derivatives of <span class="math notranslate nohighlight">\(n_e\)</span></p>
+<p><span class="math notranslate nohighlight">\(\partial n_e / \partial \eta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dne_deta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_e_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">dne_deta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle C \left(\beta{\left(T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{3}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial n_e / \partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dne_dbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_e_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">dne_dbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{C \left(3 F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 5 F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + 2 \beta^{2}{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 2 \beta{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \sqrt{\beta{\left(T \right)}}}{2}\]</div>
+</div>
+</div>
+</section>
+<section id="next-n-p">
+<h3>Next, <span class="math notranslate nohighlight">\(n_p\)</span><a class="headerlink" href="#next-n-p" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_p_full</span> <span class="o">=</span> <span class="n">C</span> <span class="o">*</span> <span class="n">beta</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">F12_tilde_expr</span> <span class="o">+</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">F32_tilde_expr</span><span class="p">)</span>
+<span class="n">n_p_full</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle C \left(F_{1/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} + F_{3/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta{\left(T \right)}\right) \beta^{\frac{3}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial n_p /\partial \eta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dnp_deta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_p_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">dnp_deta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle C \left(- \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - \left. \frac{\partial}{\partial \xi_{1}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{3}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial n_p / \partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dnp_dbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_p_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">dnp_dbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{C \left(3 F_{1/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + 5 F_{3/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{2}{\left(T \right)} + 2 \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{3/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 2 \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{1/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 4 \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 4 \left. \frac{\partial}{\partial \xi_{1}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }}\right)}{2 \sqrt{\beta{\left(T \right)}}}\]</div>
+</div>
+</div>
+</section>
+<section id="second-derivatives">
+<h3>Second derivatives<a class="headerlink" href="#second-derivatives" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial^2 n_e / \partial \eta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2ne_deta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_e_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">d2ne_deta2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle C \left(\beta{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{3}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 n_e / \partial \eta \partial\beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2ne_detadbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_e_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2ne_detadbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{C \left(2 \beta^{2}{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 5 \beta{\left(T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 2 \beta{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 3 \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \sqrt{\beta{\left(T \right)}}}{2}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 n_e / \partial \beta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2ne_dbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_e_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2ne_dbeta2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{C \left(3 F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 15 F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + 4 \beta^{3}{\left(T \right)} \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 4 \beta^{2}{\left(T \right)} \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 20 \beta^{2}{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{3/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 12 \beta{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{1/2}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right)}{4 \sqrt{\beta{\left(T \right)}}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 n_p / \partial \eta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2np_deta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_p_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">d2np_deta2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle C \left(\beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }}\right) \beta^{\frac{3}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 n_p / \partial \eta \partial\beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2np_detadbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_p_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2np_detadbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - \frac{C \left(2 \beta^{3}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 5 \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 2 \beta^{2}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 3 \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 4 \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 4 \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }}\right)}{2 \sqrt{\beta{\left(T \right)}}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 n_p / \partial \beta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2np_dbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">n_p_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2np_dbeta2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{C \left(3 F_{1/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{2}{\left(T \right)} + 15 F_{3/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{3}{\left(T \right)} + 4 \beta^{5}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{3/2}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 4 \beta^{4}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{1/2}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 20 \beta^{4}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{3/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 12 \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{1/2}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 16 \beta^{3}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 24 \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 16 \beta^{2}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 8 \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 16 \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{3/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 16 \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{1/2}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }}\right)}{4 \beta^{\frac{5}{2}}{\left(T \right)}}\]</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At this point, we can compute <span class="math notranslate nohighlight">\(\partial \eta/\partial \rho\)</span>, <span class="math notranslate nohighlight">\(\partial \eta / \partial T\)</span>, <span class="math notranslate nohighlight">\(\partial^2 \eta/\partial \rho^2\)</span>, <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial T^2\)</span>, and <span class="math notranslate nohighlight">\(\partial^2 \eta / \partial \rho \partial T\)</span>.  And we also know <span class="math notranslate nohighlight">\(\partial \beta /\partial T\)</span>.  Therefore we have everything we need to compute the first and second derivatives of all the thermodynamic quantities via the chain rule.</p>
+</div>
+</section>
+</section>
+<section id="chain-rule">
+<h2>Chain Rule<a class="headerlink" href="#chain-rule" title="Link to this heading">#</a></h2>
+<p>For any thermodynamic function <span class="math notranslate nohighlight">\(f\)</span>, we can compute the derivatives of <span class="math notranslate nohighlight">\(f\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span> through their dependencies in <span class="math notranslate nohighlight">\(\beta\)</span> and <span class="math notranslate nohighlight">\(\eta\)</span>.
+This is how we’ll compute the derivatives of <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(e\)</span> and <span class="math notranslate nohighlight">\(s\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span> (including the second derivatives)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">'f'</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+<span class="n">f_expr</span> <span class="o">=</span> <span class="n">f_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="first-derivatives">
+<h3>First derivatives<a class="headerlink" href="#first-derivatives" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial f/\partial \rho\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_drho</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">df_drho</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial f/\partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_dT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">df_dT</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{d}{d T} \beta{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\]</div>
+</div>
+</div>
+</section>
+<section id="id1">
+<h3>Second derivatives<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial^2 f / \partial \rho^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2f_drho2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">d2f_drho2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 f /\partial T^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2f_dT2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2f_dT2</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle a^{2} \left. \frac{\partial^{2}}{\partial \xi^{2}} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 2 a \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},T a \right)} + \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},T a \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 f /\partial \rho \partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2f_drhodT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2f_drhodT</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{d}{d T} \beta{\left(T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)}\]</div>
+</div>
+</div>
+</section>
+<section id="third-derivatives">
+<h3>Third derivatives<a class="headerlink" href="#third-derivatives" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial^3 f / \partial \rho^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3f_drho3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3f_drho3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{3} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 3 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{3}}{\partial \rho^{3}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 f / \partial \rho^2\partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3f_drho2dT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3f_drho2dT</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{d}{d T} \beta{\left(T \right)} \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \beta{\left(T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{d}{d T} \beta{\left(T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left(\frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 2 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \frac{\partial^{3}}{\partial \rho^{2}\partial T} \eta{\left(\rho,T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 f / \partial \rho\partial T^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3f_drhodT2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3f_drhodT2</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle a^{2} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \xi^{2}} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 2 a \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \xi} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 2 a \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} f{\left(\eta{\left(\rho,T \right)},T a \right)} + 2 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},T a \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} + \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},T a \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},T a \right)} \frac{\partial^{3}}{\partial \rho\partial T^{2}} \eta{\left(\rho,T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 f / \partial T^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3f_dT3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">f_expr</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3f_dT3</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">T</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle a^{3} \left. \frac{\partial^{3}}{\partial \xi^{3}} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 3 a^{2} \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \xi^{2}} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 3 a \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{2} \left. \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \xi} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + 3 a \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \left. \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \xi} f{\left(\eta{\left(\rho,T \right)},\xi \right)} \right|_{\substack{ \xi=T a }} + \left(\frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right)^{3} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} f{\left(\eta{\left(\rho,T \right)},T a \right)} + 3 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} f{\left(\eta{\left(\rho,T \right)},T a \right)} + \frac{\partial^{3}}{\partial T^{3}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} f{\left(\eta{\left(\rho,T \right)},T a \right)}\]</div>
+</div>
+</div>
+</section>
+</section>
+<section id="now-thermodynamic-derivatives">
+<h2>Now thermodynamic derivatives<a class="headerlink" href="#now-thermodynamic-derivatives" title="Link to this heading">#</a></h2>
+<p>All of the thermodynamic quantities are functions that look like:</p>
+<div class="math notranslate nohighlight">
+\[q = A \beta^{p/2} (F_x(\eta,\beta) + c \beta F_y(\eta, \beta))\]</div>
+<p>for electrons and</p>
+<div class="math notranslate nohighlight">
+\[w = A \beta^{p/2} (F_x(\tilde{\eta}, \beta) + c \beta F_y(\tilde{\eta}, \beta))\]</div>
+<p>for positrons,
+where <span class="math notranslate nohighlight">\(A\)</span> is a constant, <span class="math notranslate nohighlight">\(p\)</span> is an integer (<span class="math notranslate nohighlight">\(&gt;0\)</span>), and <span class="math notranslate nohighlight">\(c\)</span> is a constant, and <span class="math notranslate nohighlight">\(F_x\)</span> and <span class="math notranslate nohighlight">\(F_y\)</span> are Fermi integrals of different indices.</p>
+<p>Therefore we can just compute the <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> derivatives of these and use them for <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\((\rho e)\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Fx_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"F_x"</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+<span class="n">Fy_func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"F_y"</span><span class="p">)(</span><span class="n">eta_sym</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">)</span>
+
+
+<span class="n">Fx_expr</span> <span class="o">=</span> <span class="n">Fx_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">Fy_expr</span> <span class="o">=</span> <span class="n">Fy_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+
+<span class="n">Fx_tilde_expr</span> <span class="o">=</span> <span class="n">Fx_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta_tilde_expr</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+<span class="n">Fy_tilde_expr</span> <span class="o">=</span> <span class="n">Fy_func</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">eta_sym</span><span class="p">:</span> <span class="n">eta_tilde_expr</span><span class="p">,</span> <span class="n">beta_sym</span><span class="p">:</span> <span class="n">beta</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="electrons">
+<h3>electrons<a class="headerlink" href="#electrons" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">q_full</span> <span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="n">beta</span><span class="o">**</span><span class="p">(</span><span class="n">p</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Fx_expr</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">Fy_expr</span><span class="p">)</span>
+<span class="n">q_full</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial q / \partial \eta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dqdeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">dqdeta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c \beta{\left(T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial q/\partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dqdbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">dqdbeta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A p \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}}{2 \beta{\left(T \right)}} + A \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + c \beta{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \beta{\left(T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 q /\partial \eta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2qdeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">d2qdeta2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c \beta{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 q/\partial \beta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2qdbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">d2qdbeta2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c \beta{\left(T \right)} \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 2 c \frac{\partial}{\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{p \left(p - 2\right) \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right)}{4 \beta^{2}{\left(T \right)}} + \frac{p \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + c \beta{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \beta{\left(T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right)}{\beta{\left(T \right)}} + \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 q / \partial \eta \partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2qdetadbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">d2qdetadbeta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c \beta{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + c \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{p \left(c \beta{\left(T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right)}{2 \beta{\left(T \right)}} + \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 q / \partial \eta^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3qdeta3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">d3qdeta3</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c \beta{\left(T \right)} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{3}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 q / \partial \eta^2 \partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3qdeta2dbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3qdeta2dbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(p \left(c \beta{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) + 2 \left(c \beta{\left(T \right)} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + c \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}^{2}\partial \beta{\left(T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta{\left(T \right)}\right) \beta^{\frac{p}{2} - 1}{\left(T \right)}}{2}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 q / \partial \eta\partial \beta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3qdetadbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3qdetadbeta2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(p \left(p - 2\right) \left(c \beta{\left(T \right)} \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) + 4 p \left(c \beta{\left(T \right)} \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + c \frac{\partial}{\partial \eta{\left(\rho,T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta{\left(T \right)} + 4 \left(c \beta{\left(T \right)} \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 2 c \frac{\partial^{2}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{3}}{\partial \eta{\left(\rho,T \right)}\partial \beta{\left(T \right)}^{2}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{2}{\left(T \right)}\right) \beta^{\frac{p}{2} - 2}{\left(T \right)}}{4}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 q / \partial \beta^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3qdbeta3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">q_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3qdbeta3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(6 p \left(p - 2\right) \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + c \beta{\left(T \right)} \frac{\partial}{\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial}{\partial \beta{\left(T \right)}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta{\left(T \right)} + p \left(c F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \left(p^{2} - 6 p + 8\right) + 12 p \left(c \beta{\left(T \right)} \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 2 c \frac{\partial}{\partial \beta{\left(T \right)}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{2}{\left(T \right)} + 8 \left(c \beta{\left(T \right)} \frac{\partial^{3}}{\partial \beta{\left(T \right)}^{3}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + 3 c \frac{\partial^{2}}{\partial \beta{\left(T \right)}^{2}} F_{y}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)} + \frac{\partial^{3}}{\partial \beta{\left(T \right)}^{3}} F_{x}{\left(\eta{\left(\rho,T \right)},\beta{\left(T \right)} \right)}\right) \beta^{3}{\left(T \right)}\right) \beta^{\frac{p}{2} - 3}{\left(T \right)}}{8}\]</div>
+</div>
+</div>
+</section>
+<section id="positrons">
+<h3>positrons<a class="headerlink" href="#positrons" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">w_full</span> <span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="n">beta</span><span class="o">**</span><span class="p">(</span><span class="n">p</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">Fx_tilde_expr</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">Fy_tilde_expr</span><span class="p">)</span>
+<span class="n">w_full</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c F_{y}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + F_{x}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial w / \partial \eta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dwdeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">dwdeta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(- c \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial w/\partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dwdbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">dwdbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(p \left(c F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta{\left(T \right)} + F_{x}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)}\right) \beta^{\frac{p}{2} + 3}{\left(T \right)} + 2 \left(c \left(\beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 2 \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) \beta{\left(T \right)} + \left(c F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} + \left. \frac{\partial}{\partial \xi_{2}} F_{x}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }}\right) \beta^{2}{\left(T \right)} + 2 \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{p}{2} + 2}{\left(T \right)}\right)}{2 \beta^{4}{\left(T \right)}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 w /\partial \eta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2wdeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">d2wdeta2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle A \left(c \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 w/\partial \beta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2wdbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2wdbeta2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(c p^{2} F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{3}{\left(T \right)} + 2 c p F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{3}{\left(T \right)} + 4 c p \beta^{4}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 8 c p \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 4 c \beta^{5}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{y}{\left(- \frac{\beta{\left(T \right)} \eta{\left(\rho,T \right)} + 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 8 c \beta^{4}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{y}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 16 c \beta^{3}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 16 c \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + p^{2} F_{x}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{2}{\left(T \right)} - 2 p F_{x}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{2}{\left(T \right)} + 4 p \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{x}{\left(\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 8 p \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 4 \beta^{4}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{x}{\left(- \frac{\beta{\left(T \right)} \eta{\left(\rho,T \right)} + 2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 16 \beta^{2}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 16 \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 16 \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{p}{2} - 4}{\left(T \right)}}{4}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 w / \partial \eta \partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2wdetadbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">d2wdetadbeta</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - A \left(c \left(\left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \frac{2 \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }}}{\beta^{2}{\left(T \right)}}\right) \beta{\left(T \right)} + c \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \frac{p \left(c \beta{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }}\right)}{2 \beta{\left(T \right)}} + \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \frac{2 \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }}}{\beta^{2}{\left(T \right)}}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 w /\partial \eta^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3wdeta3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+<span class="n">d3wdeta3</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - A \left(c \beta{\left(T \right)} \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }} + \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}) }}\right) \beta^{\frac{p}{2}}{\left(T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 w /\partial \eta^2\partial \beta\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3wdeta2dbeta</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3wdeta2dbeta</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(\left(2 c \left(\beta^{2}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 2 \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) + p \left(c \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right)\right) \beta{\left(T \right)} + 2 \left(c \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) \beta^{2}{\left(T \right)} + 4 \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{p}{2} - 2}{\left(T \right)}}{2}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 w /\partial \eta \partial \beta^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3wdetadbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3wdetadbeta2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(- c p^{2} \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 4 c p \beta^{4}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 2 c p \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 8 c p \beta^{2}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 4 c \beta^{5}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}^{2}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 8 c \beta^{4}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 16 c \beta^{3}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 16 c \beta{\left(T \right)} \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - p^{2} \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 4 p \beta^{3}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 2 p \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 8 p \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 4 \beta^{4}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}^{2}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 16 \beta^{2}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} + 16 \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }} - 16 \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=\frac{- \beta{\left(T \right)} \eta{\left(\rho,T \right)} - 2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{p}{2} - 4}{\left(T \right)}}{4}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 w /\partial \beta^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3wdbeta2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">w_full</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">simplify</span><span class="p">(</span><span class="n">d3wdbeta2</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">beta</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{A \left(c p^{3} F_{y}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{4}{\left(T \right)} + 6 c p^{2} \beta^{5}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{y}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 12 c p^{2} \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - 4 c p F_{y}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{4}{\left(T \right)} + 12 c p \beta^{6}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{y}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 12 c p \beta^{5}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{y}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 48 c p \beta^{4}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - 24 c p \beta^{3}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 48 c p \beta^{2}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 8 c \beta^{7}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \xi_{2}^{3}} F_{y}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 24 c \beta^{6}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{y}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 48 c \beta^{5}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}^{2}\partial \xi_{1}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 96 c \beta^{3}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - 96 c \beta^{2}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 64 c \beta{\left(T \right)} \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{y}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + p^{3} F_{x}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{3}{\left(T \right)} - 6 p^{2} F_{x}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{3}{\left(T \right)} + 6 p^{2} \beta^{4}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{x}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 12 p^{2} \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 8 p F_{x}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\beta{\left(T \right)} \right)} \beta^{3}{\left(T \right)} + 12 p \beta^{5}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{2}^{2}} F_{x}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} - 12 p \beta^{4}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{2}} F_{x}{\left(- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}},\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 48 p \beta^{3}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - 72 p \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 48 p \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 8 \beta^{6}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \xi_{2}^{3}} F_{x}{\left(- (\eta{\left(\rho,T \right)} + \frac{2}{\beta{\left(T \right)}}),\xi_{2} \right)} \right|_{\substack{ \xi_{2}=\beta{\left(T \right)} }} + 48 \beta^{4}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}^{2}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - 96 \beta^{3}{\left(T \right)} \left. \frac{\partial^{2}}{\partial \beta{\left(T \right)}\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 96 \beta^{2}{\left(T \right)} \left. \frac{\partial}{\partial \xi_{1}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 96 \beta^{2}{\left(T \right)} \left. \frac{\partial^{3}}{\partial \beta{\left(T \right)}\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} - 192 \beta{\left(T \right)} \left. \frac{\partial^{2}}{\partial \xi_{1}^{2}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }} + 64 \left. \frac{\partial^{3}}{\partial \xi_{1}^{3}} F_{x}{\left(\xi_{1},\beta{\left(T \right)} \right)} \right|_{\substack{ \xi_{1}=- \eta{\left(\rho,T \right)} - \frac{2}{\beta{\left(T \right)}} }}\right) \beta^{\frac{p}{2}}{\left(T \right)}}{8 \beta^{6}{\left(T \right)}}\]</div>
+</div>
+</div>
+</section>
+</section>
+<section id="entropy">
+<h2>Entropy<a class="headerlink" href="#entropy" title="Link to this heading">#</a></h2>
+<p>The general expression for specific entropy is</p>
+<div class="math notranslate nohighlight">
+\[s_e = \frac{1}{T} \left (e_e + \frac{p_e}{\rho} \right ) - \frac{n_e k \eta}{\rho}\]</div>
+<p>or using specific enthalpy, <span class="math notranslate nohighlight">\(h = e + p /\rho\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[s_e = \frac{h}{T}  - \frac{n_e k \eta}{\rho}\]</div>
+<p>and for positrons, it is:</p>
+<div class="math notranslate nohighlight">
+\[s_p = \frac{1}{T} \left (e_p + \frac{p_p}{\rho} \right ) + \frac{n_p k \eta}{\rho}\]</div>
+<p>where we used <span class="math notranslate nohighlight">\(\eta_p = -\eta\)</span> for positrons.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"e"</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"p"</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">n_e</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"n_e"</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">constant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"h"</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>First create the entropy (for electrons)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">h</span> <span class="o">/</span> <span class="n">T</span> <span class="o">-</span> <span class="n">n_e</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">eta</span> <span class="o">/</span> <span class="n">rho</span>
+<span class="n">s</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - \frac{k \eta{\left(\rho,T \right)} n_{e}{\left(\rho,T \right)}}{\rho} + \frac{h{\left(\rho,T \right)}}{T}\]</div>
+</div>
+</div>
+<section id="id2">
+<h3>First derivatives<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial s_e / \partial \rho\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dsdrho</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">dsdrho</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - \frac{k \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)}}{\rho} - \frac{k n_{e}{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}}{\rho} + \frac{k \eta{\left(\rho,T \right)} n_{e}{\left(\rho,T \right)}}{\rho^{2}} + \frac{\frac{\partial}{\partial \rho} h{\left(\rho,T \right)}}{T}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial s_e / \partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dsdT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">dsdT</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - \frac{k \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)}}{\rho} - \frac{k n_{e}{\left(\rho,T \right)} \frac{\partial}{\partial T} \eta{\left(\rho,T \right)}}{\rho} + \frac{\frac{\partial}{\partial T} h{\left(\rho,T \right)}}{T} - \frac{h{\left(\rho,T \right)}}{T^{2}}\]</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h3>Second derivatives<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial^2 s_e / \partial \rho^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2sdrho2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2sdrho2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- T k \rho^{2} \left(\eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} + 2 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)}\right) + 2 T k \rho \left(\eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right) - 2 T k \eta{\left(\rho,T \right)} n_{e}{\left(\rho,T \right)} + \rho^{3} \frac{\partial^{2}}{\partial \rho^{2}} h{\left(\rho,T \right)}}{T \rho^{3}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 s_e / \partial T^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2sdT2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2sdT2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - \frac{k \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} n_{e}{\left(\rho,T \right)}}{\rho} - \frac{k n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)}}{\rho} - \frac{2 k \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)}}{\rho} + \frac{\frac{\partial^{2}}{\partial T^{2}} h{\left(\rho,T \right)}}{T} - \frac{2 \frac{\partial}{\partial T} h{\left(\rho,T \right)}}{T^{2}} + \frac{2 h{\left(\rho,T \right)}}{T^{3}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^2 s_e / \partial \rho \partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2sdrhodT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d2sdrhodT</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- T^{2} k \rho \left(\eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)} + \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)}\right) + T^{2} k \left(\eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right) + T \rho^{2} \frac{\partial^{2}}{\partial \rho\partial T} h{\left(\rho,T \right)} - \rho^{2} \frac{\partial}{\partial \rho} h{\left(\rho,T \right)}}{T^{2} \rho^{2}}\]</div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h3>Third derivatives<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\partial^3 s_e / \partial \rho^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3sdrho3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3sdrho3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- T k \rho^{3} \left(\eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \rho^{3}} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \rho^{3}} \eta{\left(\rho,T \right)} + 3 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} n_{e}{\left(\rho,T \right)} + 3 \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)}\right) + 3 T k \rho^{2} \left(\eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} + 2 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)}\right) - 6 T k \rho \left(\eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)}\right) + 6 T k \eta{\left(\rho,T \right)} n_{e}{\left(\rho,T \right)} + \rho^{4} \frac{\partial^{3}}{\partial \rho^{3}} h{\left(\rho,T \right)}}{T \rho^{4}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 s_e / \partial \rho^2 \partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3sdrho2dT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3sdrho2dT</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- T^{2} k \rho^{2} \left(\eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \rho^{2}\partial T} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \rho^{2}\partial T} \eta{\left(\rho,T \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho^{2}} n_{e}{\left(\rho,T \right)} + 2 \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} n_{e}{\left(\rho,T \right)} + \frac{\partial^{2}}{\partial \rho^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)} + 2 \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)}\right) + 2 T^{2} k \rho \left(\eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)} + \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)} + \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)}\right) - 2 T^{2} k \left(\eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial}{\partial T} \eta{\left(\rho,T \right)}\right) + T \rho^{3} \frac{\partial^{3}}{\partial \rho^{2}\partial T} h{\left(\rho,T \right)} - \rho^{3} \frac{\partial^{2}}{\partial \rho^{2}} h{\left(\rho,T \right)}}{T^{2} \rho^{3}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 s_e / \partial \rho \partial T^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3sdrhodT2</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3sdrhodT2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- T^{3} k \rho \left(\eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \rho\partial T^{2}} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{3}}{\partial \rho\partial T^{2}} \eta{\left(\rho,T \right)} + 2 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} n_{e}{\left(\rho,T \right)} + \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial \rho} n_{e}{\left(\rho,T \right)} + \frac{\partial}{\partial \rho} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} n_{e}{\left(\rho,T \right)} + 2 \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial \rho\partial T} \eta{\left(\rho,T \right)}\right) + T^{3} k \left(\eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} + 2 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)}\right) + T^{2} \rho^{2} \frac{\partial^{3}}{\partial \rho\partial T^{2}} h{\left(\rho,T \right)} - 2 T \rho^{2} \frac{\partial^{2}}{\partial \rho\partial T} h{\left(\rho,T \right)} + 2 \rho^{2} \frac{\partial}{\partial \rho} h{\left(\rho,T \right)}}{T^{3} \rho^{2}}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial^3 s_e / \partial T^3\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d3sdT3</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">simplify</span><span class="p">(</span><span class="n">d3sdT3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{- T^{4} k \left(\eta{\left(\rho,T \right)} \frac{\partial^{3}}{\partial T^{3}} n_{e}{\left(\rho,T \right)} + n_{e}{\left(\rho,T \right)} \frac{\partial^{3}}{\partial T^{3}} \eta{\left(\rho,T \right)} + 3 \frac{\partial}{\partial T} \eta{\left(\rho,T \right)} \frac{\partial^{2}}{\partial T^{2}} n_{e}{\left(\rho,T \right)} + 3 \frac{\partial^{2}}{\partial T^{2}} \eta{\left(\rho,T \right)} \frac{\partial}{\partial T} n_{e}{\left(\rho,T \right)}\right) + T^{3} \rho \frac{\partial^{3}}{\partial T^{3}} h{\left(\rho,T \right)} - 3 T^{2} \rho \frac{\partial^{2}}{\partial T^{2}} h{\left(\rho,T \right)} + 6 T \rho \frac{\partial}{\partial T} h{\left(\rho,T \right)} - 6 \rho h{\left(\rho,T \right)}}{T^{4} \rho}\]</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The positron terms are the same form, just with <span class="math notranslate nohighlight">\(\eta \rightarrow -\eta\)</span></p>
+</div>
+</section>
+<section id="enthalpy-derivatives">
+<h3>Enthalpy derivatives<a class="headerlink" href="#enthalpy-derivatives" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="n">e</span> <span class="o">+</span> <span class="n">p</span> <span class="o">/</span> <span class="n">rho</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial}{\partial \rho} e{\left(\rho,T \right)} + \frac{\frac{\partial}{\partial \rho} p{\left(\rho,T \right)}}{\rho} - \frac{p{\left(\rho,T \right)}}{\rho^{2}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial}{\partial T} e{\left(\rho,T \right)} + \frac{\frac{\partial}{\partial T} p{\left(\rho,T \right)}}{\rho}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{2}}{\partial \rho^{2}} e{\left(\rho,T \right)} + \frac{\frac{\partial^{2}}{\partial \rho^{2}} p{\left(\rho,T \right)}}{\rho} - \frac{2 \frac{\partial}{\partial \rho} p{\left(\rho,T \right)}}{\rho^{2}} + \frac{2 p{\left(\rho,T \right)}}{\rho^{3}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{2}}{\partial T^{2}} e{\left(\rho,T \right)} + \frac{\frac{\partial^{2}}{\partial T^{2}} p{\left(\rho,T \right)}}{\rho}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{2}}{\partial \rho\partial T} e{\left(\rho,T \right)} + \frac{\frac{\partial^{2}}{\partial \rho\partial T} p{\left(\rho,T \right)}}{\rho} - \frac{\frac{\partial}{\partial T} p{\left(\rho,T \right)}}{\rho^{2}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{3}}{\partial \rho^{3}} e{\left(\rho,T \right)} + \frac{\frac{\partial^{3}}{\partial \rho^{3}} p{\left(\rho,T \right)}}{\rho} - \frac{3 \frac{\partial^{2}}{\partial \rho^{2}} p{\left(\rho,T \right)}}{\rho^{2}} + \frac{6 \frac{\partial}{\partial \rho} p{\left(\rho,T \right)}}{\rho^{3}} - \frac{6 p{\left(\rho,T \right)}}{\rho^{4}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{3}}{\partial \rho^{2}\partial T} e{\left(\rho,T \right)} + \frac{\frac{\partial^{3}}{\partial \rho^{2}\partial T} p{\left(\rho,T \right)}}{\rho} - \frac{2 \frac{\partial^{2}}{\partial \rho\partial T} p{\left(\rho,T \right)}}{\rho^{2}} + \frac{2 \frac{\partial}{\partial T} p{\left(\rho,T \right)}}{\rho^{3}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{3}}{\partial \rho\partial T^{2}} e{\left(\rho,T \right)} + \frac{\frac{\partial^{3}}{\partial \rho\partial T^{2}} p{\left(\rho,T \right)}}{\rho} - \frac{\frac{\partial^{2}}{\partial T^{2}} p{\left(\rho,T \right)}}{\rho^{2}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\partial^{3}}{\partial T^{3}} e{\left(\rho,T \right)} + \frac{\frac{\partial^{3}}{\partial T^{3}} p{\left(\rho,T \right)}}{\rho}\]</div>
+</div>
+</div>
+</section>
+</section>
+<section id="helmholtz-free-energy">
+<h2>Helmholtz free energy<a class="headerlink" href="#helmholtz-free-energy" title="Link to this heading">#</a></h2>
+<p>We define the Helmholtz free energy as:</p>
+<div class="math notranslate nohighlight">
+\[F = e - T s\]</div>
+<p>For the interpolation scheme in Timmes &amp; Swesty (2000), we need the following partial derivatives:
+<span class="math notranslate nohighlight">\(\partial F/\partial T\)</span>, <span class="math notranslate nohighlight">\(\partial F/\partial \rho\)</span>, <span class="math notranslate nohighlight">\(\partial^2 F/\partial T^2\)</span>, <span class="math notranslate nohighlight">\(\partial^2 F/\partial \rho^2\)</span>, <span class="math notranslate nohighlight">\(\partial^2 F/\partial \rho\partial T\)</span>, <span class="math notranslate nohighlight">\(\partial^3 F / \partial \rho \partial T^2\)</span>, <span class="math notranslate nohighlight">\(\partial^3 F /\partial \rho^2 \partial T\)</span>, and <span class="math notranslate nohighlight">\(\partial^4 F/\partial T^2\partial \rho^2\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"s"</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="n">e</span> <span class="o">-</span> <span class="n">T</span> <span class="o">*</span> <span class="n">s</span>
+<span class="n">F</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - T s{\left(\rho,T \right)} + e{\left(\rho,T \right)}\]</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\partial F/\partial T\)</span></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dFdT</span> <span class="o">=</span> <span class="n">diff</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">dFdT</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle - T \frac{\partial}{\partial T} s{\left(\rho,T \right)} - s{\left(\rho,T \right)} + \frac{\partial}{\partial T} e{\left(\rho,T \right)}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">E</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)(</span><span class="n">rho</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">E</span> <span class="o">/</span> <span class="n">rho</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\frac{\partial}{\partial \rho} E{\left(\rho,T \right)}}{\rho} - \frac{E{\left(\rho,T \right)}}{\rho^{2}}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">rho</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\frac{\partial^{2}}{\partial \rho^{2}} E{\left(\rho,T \right)} - \frac{2 \frac{\partial}{\partial \rho} E{\left(\rho,T \right)}}{\rho} + \frac{2 E{\left(\rho,T \right)}}{\rho^{2}}}{\rho}\]</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\displaystyle \frac{\frac{\partial^{3}}{\partial T^{3}} E{\left(\rho,T \right)}}{\rho}\]</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../unit-tests.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit Tests</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../zreferences.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">References</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-the-dependencies">Setup the dependencies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-of-eta-with-respect-to-rho-and-t">Derivatives of <span class="math notranslate nohighlight">\(\eta\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span> and <span class="math notranslate nohighlight">\(T\)</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-eta-partial-t">Compute <span class="math notranslate nohighlight">\(\partial \eta/\partial T\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-eta-partial-rho">Compute <span class="math notranslate nohighlight">\(\partial \eta / \partial \rho\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-2-eta-partial-t-2">Compute <span class="math notranslate nohighlight">\(\partial^2 \eta/\partial T^2\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-2-eta-partial-rho-partial-t">Compute <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial \rho \partial T\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-2-eta-partial-rho-2">Compute <span class="math notranslate nohighlight">\(\partial^2 \eta /\partial \rho^2\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-t-3">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T^3\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-t-2-partial-rho">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T^2 \partial \rho\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-t-partial-rho-2">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial T \partial \rho^2\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-partial-3-eta-partial-rho-3">Compute <span class="math notranslate nohighlight">\(\partial^3 \eta /\partial \rho^3\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-of-the-n-e-and-n-p-with-respect-to-eta-and-beta">Derivatives of the <span class="math notranslate nohighlight">\(n_e\)</span> and <span class="math notranslate nohighlight">\(n_p\)</span> with respect to <span class="math notranslate nohighlight">\(\eta\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#first-n-e">First <span class="math notranslate nohighlight">\(n_e\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#next-n-p">Next, <span class="math notranslate nohighlight">\(n_p\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-derivatives">Second derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chain-rule">Chain Rule</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#first-derivatives">First derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Second derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#third-derivatives">Third derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-thermodynamic-derivatives">Now thermodynamic derivatives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#electrons">electrons</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#positrons">positrons</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entropy">Entropy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">First derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Second derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Third derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enthalpy-derivatives">Enthalpy derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helmholtz-free-energy">Helmholtz free energy</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Michael Zingale
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Michael Zingale.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

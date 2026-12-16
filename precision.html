@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Floating-Point Precision &#8212; electron_positron_cxx  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/myfile.css?v=4fe6c05f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=eaa7b67c"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'precision';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/download_patch.js?v=929be65e"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Quadrature" href="quadrature.html" />
+    <link rel="prev" title="ElectronPositronEOS Class" href="eos-class.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.6" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/rt_small.png" class="logo__image only-light" alt=""/>
+    <img src="_static/rt_small.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">electron_positron_cxx
+1.0.6</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="eos-basics.html">Electron-Positron Thermodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chainrule.html">Derivatives and the Chain Rule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fermi-integrals.html">Computing the Fermi Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eos-class.html"><code class="docutils literal notranslate"><span class="pre">ElectronPositronEOS</span></code> Class</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Using the Code</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Floating-Point Precision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadrature.html">Quadrature</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unit-tests.html">Unit Tests</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Derivations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="derivations/degenerate_derivatives.html">Electron degeneracy derivatives</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="zreferences.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx/blob/main/Docs/source/precision.rst?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button dropdown-item"
+   title="Show source"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+<span class="btn__text-container">Show source</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx/edit/main/Docs/source/precision.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/zingale/electron_positron_cxx/issues/new?title=Issue%20on%20page%20%2Fprecision.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/precision.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Floating-Point Precision</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-floating-point-properties">Checking floating point properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initializing-constants">Initializing constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-functions">Math functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#printing-different-precisions">Printing different precisions</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="floating-point-precision">
+<h1>Floating-Point Precision<a class="headerlink" href="#floating-point-precision" title="Link to this heading">#</a></h1>
+<p>A <code class="docutils literal notranslate"><span class="pre">real_t</span></code> type is defined in <a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/real_type.H"><code class="docutils literal notranslate"><span class="pre">real_type.H</span></code></a> and is used
+for the floating-point type.  This is set at compile-time based
+on the <code class="docutils literal notranslate"><span class="pre">PRECISION</span></code> make variable.</p>
+<p>Four different floating-point precisions are supported:</p>
+<ul>
+<li><p>64-bit : this is the standard C++ <code class="docutils literal notranslate"><span class="pre">double</span></code>.</p>
+<p>This is enabled by compiling with <code class="docutils literal notranslate"><span class="pre">PRECISION=DOUBLE</span></code>.</p>
+</li>
+<li><p>80-bit : this is available on x86 architectures as <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>.  It gets about
+3 significant digits more precision.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Intel-based processors (via the <a class="reference external" href="https://en.wikipedia.org/wiki/X87">x87 floating point unit</a>) have
+direct hardware support for 80-bit math, so this precision is fast.</p>
+</div>
+<p>This is enabled by compiling with <code class="docutils literal notranslate"><span class="pre">PRECISION=LONG_DOUBLE</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>On ARM-based Macs, this will give the same precision as 64-bit.</p>
+</div>
+</li>
+<li><p>128-bit : this is implemented using <code class="docutils literal notranslate"><span class="pre">__float128</span></code> and <a class="reference external" href="https://gcc.gnu.org/onlinedocs/libquadmath/">libquadmath</a>.</p>
+<p>This is enabled by compiling with <code class="docutils literal notranslate"><span class="pre">PRECISION=FLOAT128</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>apple-clang does not support <code class="docutils literal notranslate"><span class="pre">__float128</span></code>, so on a Mac, you
+need to install the latest GCC via <code class="docutils literal notranslate"><span class="pre">brew</span></code> and build with <code class="docutils literal notranslate"><span class="pre">CXX=g++-15</span></code>
+(for GCC 15).</p>
+</div>
+</li>
+<li><p>256-bit : this is implement using the <a class="reference external" href="https://www.boost.org/">Boost library</a> and
+<code class="docutils literal notranslate"><span class="pre">boost::multiprecision</span></code>.</p>
+<p>This is enabled by compiling with <code class="docutils literal notranslate"><span class="pre">PRECISION=BOOST256</span></code>.</p>
+</li>
+</ul>
+<section id="checking-floating-point-properties">
+<h2>Checking floating point properties<a class="headerlink" href="#checking-floating-point-properties" title="Link to this heading">#</a></h2>
+<p>You can use <code class="docutils literal notranslate"><span class="pre">tests/test_precision.cpp</span></code> to check the precision on your computer.  This
+is built (e.g. for 80-bit precision) as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><style type="text/css">
+span.prompt1:before {
+  content: "$ ";
+}
+</style><span class="prompt1"><span class="nb">cd</span><span class="w"> </span>tests</span>
+<span class="prompt1">make<span class="w"> </span>-B<span class="w"> </span><span class="nv">PRECISION</span><span class="o">=</span>LONG_DOUBLE</span>
+</pre></div></div><p>and then run as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">./test_precision</span>
+</pre></div></div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-B</span></code> flag forces a rebuild in case the precision changes.  You can also
+do <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code> before rebuilding.</p>
+</div>
+<p>This will report both the data size and floating point properties as well as test out
+the printing functions.</p>
+<p>The floating point properties are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>type</p></th>
+<th class="head"><p>storage bytes</p></th>
+<th class="head"><p>machine ε</p></th>
+<th class="head"><p>min exponent</p></th>
+<th class="head"><p>max exponent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p>8</p></td>
+<td><p>2.220e-16</p></td>
+<td><p>10**-307</p></td>
+<td><p>10**308</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code></p></td>
+<td><p>16</p></td>
+<td><p>1.084e-19</p></td>
+<td><p>10**-4931</p></td>
+<td><p>10**4932</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__float128</span></code></p></td>
+<td><p>16</p></td>
+<td><p>1.926e-34</p></td>
+<td><p>10**-4931</p></td>
+<td><p>10**4932</p></td>
+</tr>
+<tr class="row-odd"><td><p>Boost 256-bit</p></td>
+<td><p>64</p></td>
+<td><p>9.056e-72</p></td>
+<td><p>10**-78862</p></td>
+<td><p>10**78862</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>GCC uses a 16-byte memory slot to hold the 80-bit <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>, with padding to align
+to memory boundaries.  This still uses the hardware support for 80-bit precision.</p>
+<p>Boost has overhead for storing the 256-bit floating point in its implementation.</p>
+</div>
+</section>
+<section id="initializing-constants">
+<h2>Initializing constants<a class="headerlink" href="#initializing-constants" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/real_type.H"><code class="docutils literal notranslate"><span class="pre">real_type.H</span></code></a> provides several tools for initializing <code class="docutils literal notranslate"><span class="pre">real_t</span></code> constants
+with the correct precision:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/real_type.H#L23"><code class="docutils literal notranslate"><span class="pre">str_to_real_t()</span></code></a> : This takes a
+<code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char*</span></code> and converts it to a <code class="docutils literal notranslate"><span class="pre">real_t</span></code> using the parser appropriate for the data type.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_rt</span></code> suffix : Writing a number like <code class="docutils literal notranslate"><span class="pre">0.1_rt</span></code> will initialize the literal
+with the full precision of the <code class="docutils literal notranslate"><span class="pre">real_t</span></code>.</p>
+<p>For 128- and 256-bit types, floating-point literals are interpreted as
+a character pack and then parsed using <a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/real_type.H#L23"><code class="docutils literal notranslate"><span class="pre">str_to_real_t()</span></code></a>.</p>
+</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Floating-point <code class="docutils literal notranslate"><span class="pre">_rt</span></code> literals are parsed at runtime in 128- and 256-bit
+builds and cannot initialize a <code class="docutils literal notranslate"><span class="pre">constexpr</span></code> variable.</p>
+</div>
+</section>
+<section id="math-functions">
+<h2>Math functions<a class="headerlink" href="#math-functions" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/mp_math.H"><code class="docutils literal notranslate"><span class="pre">mp_math.H</span></code></a> provides wrappers for all of the math library functions needed
+by the EOS.  These should be used in place of the standard library version.
+E.g., use <a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/mp_math.H#L16"><code class="docutils literal notranslate"><span class="pre">mp::pow(x,</span> <span class="pre">y)</span></code></a> instead of <code class="docutils literal notranslate"><span class="pre">std::pow(x,</span> <span class="pre">y)</span></code>.</p>
+</section>
+<section id="printing-different-precisions">
+<h2>Printing different precisions<a class="headerlink" href="#printing-different-precisions" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H"><code class="docutils literal notranslate"><span class="pre">util.H</span></code></a> provides several functions for printing a <code class="docutils literal notranslate"><span class="pre">real_t</span></code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code class="docutils literal notranslate"><span class="pre">std::cout</span></code> does not work with <code class="docutils literal notranslate"><span class="pre">__float128</span></code> directly.
+We provide a <a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H#L46"><code class="docutils literal notranslate"><span class="pre">println()</span></code></a> function for printing.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>In Boost 256-bit builds and in <code class="docutils literal notranslate"><span class="pre">__float128</span></code> builds with Clang or on
+AArch64, the printing helpers cast <code class="docutils literal notranslate"><span class="pre">real_t</span></code> arguments to <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>.
+This can reduce the precision and range of the output to those of the
+platform’s <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>.</p>
+</div>
+<p>The main interfaces are:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H#L46"><code class="docutils literal notranslate"><span class="pre">util::println()</span></code></a> : this uses <code class="docutils literal notranslate"><span class="pre">std::println</span></code> and takes a format
+string in the style of <code class="docutils literal notranslate"><span class="pre">std::format</span></code>.</p></li>
+<li><p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H#L53"><code class="docutils literal notranslate"><span class="pre">util::format()</span></code></a> : this returns a <code class="docutils literal notranslate"><span class="pre">std::string</span></code> given a format string
+in the style of <code class="docutils literal notranslate"><span class="pre">std::format</span></code>.</p></li>
+</ul>
+<p>A few interfaces add ANSI color codes to the output:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H#L60"><code class="docutils literal notranslate"><span class="pre">util::green_println()</span></code></a> : color the text green</p></li>
+<li><p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H#L70"><code class="docutils literal notranslate"><span class="pre">util::red_println()</span></code></a> : color the text red</p></li>
+<li><p><a class="reference external" href="https://github.com/zingale/electron_positron_cxx/blob/0ef4c6f7e7ea174a756a0e574aba9eb180cca0d9/src/util.H#L80"><code class="docutils literal notranslate"><span class="pre">util::threshold_println()</span></code></a> : this takes a
+value, <code class="docutils literal notranslate"><span class="pre">val</span></code>, and colors the output red if <code class="docutils literal notranslate"><span class="pre">abs(val)</span> <span class="pre">&gt;</span> <span class="pre">1.e-10</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="eos-class.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">ElectronPositronEOS</span></code> Class</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="quadrature.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Quadrature</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-floating-point-properties">Checking floating point properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initializing-constants">Initializing constants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#math-functions">Math functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#printing-different-precisions">Printing different precisions</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Michael Zingale
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Michael Zingale.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
