@@ -96,6 +96,7 @@ inline auto get_eta(T rhoYe, T temp) -> T
 
 
 template <typename T, int deriv_level=3>
+    requires (deriv_level >= 1 && deriv_level <= 3)
 inline auto get_n_derivs(const T beta,
                          const FermiIntegral<T>& fx, const FermiIntegral<T>& fy,
                          const FermiIntegral<T>& fx_pos, const FermiIntegral<T>& fy_pos)
@@ -109,6 +110,7 @@ inline auto get_n_derivs(const T beta,
 
 
 template <typename T, int deriv_level=3>
+    requires (deriv_level >= 1 && deriv_level <= 3)
 inline auto get_func_eta_beta_derivs(const T A, const T c, const T p, const T beta,
                                      const FermiIntegral<T>& fx, const FermiIntegral<T>& fy,
                                      const FermiIntegral<T>& fx_pos, const FermiIntegral<T>& fy_pos)
@@ -125,8 +127,6 @@ inline auto get_func_eta_beta_derivs(const T A, const T c, const T p, const T be
     // Here we compute the η and β first-, second-, and
     // third-derivatives of both quantities.  These are then used via
     // the chain rule to find the thermodynamic derivatives.
-
-    static_assert(deriv_level >= 1 && deriv_level <= 3);
 
     EtaBetaDerivs<T> dq;
     EtaBetaDerivs<T> dw;
@@ -255,6 +255,7 @@ inline auto get_func_eta_beta_derivs(const T A, const T c, const T p, const T be
 
 
 template <typename T, int deriv_level=3>
+    requires (deriv_level >= 1 && deriv_level <= 3)
 inline auto get_eta_thermo_derivs(const T Ye,
                                   const EtaBetaDerivs<T>& dn_e, const EtaBetaDerivs<T>& dn_pos)
     -> RhoTDerivs<T>
@@ -262,8 +263,6 @@ inline auto get_eta_thermo_derivs(const T Ye,
     // Compute the first-, second-, and third-derivatives of η with
     // respect to ρ and T.  This requires the derivatives of n⁻ and n⁺
     // with respect to η and β.
-
-    static_assert(deriv_level >= 1 && deriv_level <= 3);
 
     RhoTDerivs<T> deta;
 
@@ -332,14 +331,13 @@ inline auto get_eta_thermo_derivs(const T Ye,
 
 
 template <typename T, int deriv_level=3>
+    requires (deriv_level >= 1 && deriv_level <= 3)
 inline auto chain_rule(const EtaBetaDerivs<T>& df,
                        const RhoTDerivs<T>& deta)
     -> RhoTDerivs<T>
 {
     // Compute the thermodynamic derivatives of f via the chain rule
     // and the derivatives with respect to η and β
-
-    static_assert(deriv_level >= 1 && deriv_level <= 3);
 
     RhoTDerivs<T> df_th;  // thermodynamic derivs
 
@@ -413,6 +411,7 @@ inline auto chain_rule(const EtaBetaDerivs<T>& df,
 }
 
 template <typename T, int deriv_level=3>
+    requires (deriv_level >= 1 && deriv_level <= 3)
 class ElectronPositronEOS {
 
 public:
