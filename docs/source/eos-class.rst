@@ -14,9 +14,9 @@ and $Y_e$).  It returns a :cpp-source:`EOSState` object.
 .. note::
 
    `ElectronPositronEOS` is templated on the derivative-level desired
-   in the output.  This can be ``0``, ``1``, ``2``, or ``3`` (for no
-   derivatives, first-derivatives only, up to second-derivatives, or
-   up to third-derivatives)
+   in the output.  This can be ``1``, ``2``, or ``3`` (for
+   first-derivatives only, up to second-derivatives, or up to
+   third-derivatives)
 
 Equation of state flowchart
 ---------------------------
@@ -37,8 +37,13 @@ The computation of the thermodynamic properties proceeds as follows:
   :cpp-source:`degeneracy_parameter_bounds.H`.
 
 
-* Evaluate the Fermi integrals for $k = 1/2$, $3/2$, and $5/2$, including the
-  necessary derivatives, using :cpp-source:`FermiIntegral`.
+* Evaluate the Fermi integrals for $k = 1/2$, $3/2$, and $5/2$,
+  including the necessary derivatives, using
+  :cpp-source:`FermiIntegral`.
+
+  * For the electron versions, we use $\eta$ as found above.
+
+  * For the positron evaluation, we use $\tilde{\eta} = - \eta - 2/\beta$.
 
 * Compute the number density, $n$, pressure, $P$, and energy / volume,
   $E$, for both electrons and positrons using our
@@ -126,4 +131,14 @@ The computation of the thermodynamic properties proceeds as follows:
 
   This is differentiated directly to compute the entropy
   derivatives.
+
+* Compute the total thermodynamic quantities (sum of electron
+  and positron contributions).
+
+  .. note::
+
+     As before, for number density, we use the charge neutrality
+     constraint to minimize roundoff in the derivatives:
+
+     $$n = n^- + n^+ = \rho Ye N_A + 2 n^+$$
 
