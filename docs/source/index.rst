@@ -10,6 +10,7 @@
    eos-basics
    chainrule
    fermi-integrals
+   eos-class
 
 .. toctree::
    :maxdepth: 3

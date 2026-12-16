@@ -1,6 +1,8 @@
 Derivatives and the Chain Rule
 ==============================
 
+.. _sec:generic_form:
+
 Generic form
 ------------
 
@@ -29,6 +31,7 @@ generic form.
    first-derivatives.  The derivation of the terms for higher-order
    derivatives is presented in the Jupyter / Sympy notebook :doc:`derivations/degenerate_derivatives`.
 
+.. _sec:chain_rule:
 
 Chain rule
 ----------
