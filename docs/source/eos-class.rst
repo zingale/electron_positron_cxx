@@ -44,9 +44,12 @@ The computation of the thermodynamic properties proceeds as follows:
   $E$, for both electrons and positrons using our
   :ref:`sec:generic_form`.
 
+  For the positron energy, $E^+$, we add the rest mass correction
+  here ($2 m_e c^2 n^+$).
+
   .. note::
 
-     $E^+$ will be corrected with the rest mass and convert to specific
+     $E^\pm$ will be converted to specific
      internal energy, $e$, later.
 
 * Compute the derivatives of $n^-$ and $n^+$ with respect to $\eta$ and $\beta$
@@ -72,5 +75,55 @@ The computation of the thermodynamic properties proceeds as follows:
   using the expressions in :ref:`sec:eta_beta_derivs`.  This is 
   done by :cpp-source:`get_eta_thermo_derivs <electron_positron.H:get_eta_thermo_derivs()>` and returns a :cpp-source:`RhoTDerivs` object.
 
-  This provides
+  This provides (depending on the derivative level):
+
+  * $\frac{\partial \eta}{\partial \rho}$,
+    $\frac{\partial \eta}{\partial T}$
+  * $\frac{\partial^2 \eta}{\partial \rho^2}$,
+    $\frac{\partial^2 \eta}{\partial \rho T}$,
+    $\frac{\partial^2 \eta}{\partial T^2}$,
+  * $\frac{\partial^3 \eta}{\partial \rho^3}$,
+    $\frac{\partial^3 \eta}{\partial \rho^2 T}$,
+    $\frac{\partial^3 \eta}{\partial \rho T^2}$,
+    $\frac{\partial^3 \eta}{\partial T^3}$
   
+* Store the derivatives of $\eta$ in the ``EOSState``
+
+* Use the chain rule to compute the derivatives of all the
+  thermodynamic quantities and store them in ``EOSState``.
+  This follows the procedure in :ref:`sec:chain_rule`.
+
+  .. note::
+
+     For number density, we compute the positron derivatives this way,
+     but we compute the electron number density derivatives via
+     the charge neutrality constraint:
+
+     $$n^- = \rho Y_e N_A + n^+$$
+
+     This has better numerical properties that prevent large electron
+     term cancellations / roundoff when positrons are scarce.
+
+  We also add the rest mass correction $2 m_e c^2 n^+$ to the positron
+  energy here.  Since we are dealing with derivatives, this means that
+  the appropriate derivatives of $n^+$ are used. 
+
+* Correct the energy to be specific energy, $e = E / \rho$,  The
+  derivatives also need to be corrected by differentiating the $1/\rho$
+  dependence.
+
+* Compute the specific entropy, following :cite:t:`CoxGiuli` Eq. 24.368d:
+
+  $$
+  s^- &= \frac{h^-}{T} - \frac{n^- k \eta}{\rho} \\
+  s^+ &= \frac{h^+}{T} - \frac{n^+ k \eta^+}{\rho} \\
+  $$
+
+  where $h$ is specific enthalpy ($h = e + P/\rho$).
+  Since $\eta^+ = -\eta$, we get:
+
+  $$s = \frac{h}{T} - \frac{\eta k (n^- - n^+)}{\rho}$$
+
+  This is differentiated directly to compute the entropy
+  derivatives.
+
