@@ -1,6 +1,8 @@
 Derivatives and the Chain Rule
 ==============================
 
+.. _sec:generic_form:
+
 Generic form
 ------------
 
